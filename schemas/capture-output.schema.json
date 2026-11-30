@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 50
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 6000
+    },
+    "learnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "aiSuggestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "suggestedQuestion": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "relatedNoteIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "maxItems": 20,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "title",
+    "tags",
+    "summary",
+    "learnings",
+    "judgments",
+    "connections",
+    "questions",
+    "actions",
+    "aiSuggestions",
+    "suggestedQuestion",
+    "relatedNoteIds"
+  ],
+  "additionalProperties": false
+}

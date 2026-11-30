@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Learning Journey · 留下值得的事</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#capture"
+          ><svg
+            width="38"
+            height="44"
+            viewBox="0 0 38 44"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 36c32-2 30-10 6-10S-1 17 24 17 39 8 12 9M12 9l5-6M12 9l7 4"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            /></svg
+          ><span
+            >My Learning<br />Journey<span class="brand-caption"
+              >給未來的自己</span
+            ></span
+          ></a
+        >
+        <nav aria-label="主要導航">
+          <a href="#capture" class="active"
+            ><span>✎</span>記事 <small>Capture</small></a
+          ><a href="#library"><span>▤</span>知識庫 <small>Library</small></a
+          ><a href="#review"><span>◷</span>回顧 <small>Review</small></a
+          ><a href="#plan"><span>↗</span>未來規劃 <small>Plan</small></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <p>記事、記判斷、改流程。</p>
+          <p class="muted">不急著得到答案，<br />先留下此刻的想法。</p>
+          <button id="theme" class="text-button">◐ 切換深淺色</button>
+        </div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <span>我的學習記事本</span
+          ><span id="connection" class="demo-badge">正在連接私人記事本…</span>
+        </header>
+        <section id="capture" class="view">
+          <div class="intro">
+            <span class="date-label" id="today"></span>
+            <h1>今天有什麼<br />值得留下來的？</h1>
+            <p>
+              一段經驗、一個判斷，或還沒想清楚的事。<br
+                class="desktop-break"
+              />照你的方式寫就好。
+            </p>
+          </div>
+          <div class="paper">
+            <div class="paper-top">
+              <label for="raw">留給未來的自己</label
+              ><span id="draft-state" role="status">隨時可以開始</span>
+            </div>
+            <textarea
+              id="raw"
+              placeholder="剛剛聽到一個很有意思的觀點……&#10;&#10;也可以只有一句話。"
+              maxlength="20000"
+            ></textarea>
+            <details class="options">
+              <summary>
+                收進哪個記事本？
+                <span id="collection-label">DevFest Taipei 2026</span>
+              </summary>
+              <label for="collection">記事本名稱</label
+              ><input
+                id="collection"
+                value="DevFest Taipei 2026"
+                maxlength="100"
+              />
+            </details>
+            <div id="proposal" hidden>
+              <p class="proposal-label">AI 整理提案 · 修改後才保存</p>
+              <label for="summary">重點（可以修改）</label
+              ><textarea id="summary"></textarea>
+              <div id="content-fields"></div>
+              <p class="muted">
+                原文另外保留。個人判斷與 AI 建議分開；可刪除不認同的內容。
+              </p>
+              <button id="discard" class="text-button">捨棄這份整理</button>
+            </div>
+            <div class="paper-actions">
+              <span id="count">0 字</span>
+              <div>
+                <button id="organize" class="secondary">✧ AI 幫我整理</button
+                ><button id="save" class="primary">
+                  直接保存 <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="draft-tools">
+            <button id="download-draft" class="text-button">下載草稿備份</button
+            ><button id="save-as-new" class="text-button" hidden>
+              解除待確認狀態，另存新筆記
+            </button>
+          </div>
+          <p class="privacy">
+            直接保存只傳至私人 GitHub。使用 AI 時才將所選內容傳給
+            Gemini。草稿保存在此裝置，請勿在共用裝置留下敏感內容。
+          </p>
+          <div class="lower-note">
+            <span class="little-line"></span>
+            <p>
+              記錄是為了讓未來的自己擁有更多選擇，<br />而不是增加現在的負擔。
+            </p>
+          </div>
+        </section>
+        <section id="library" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">留下的，會慢慢連成線。</span>
+            <h1>你的知識庫</h1>
+            <p>回來看看，當時的你怎麼想。</p>
+          </div>
+          <div class="filters">
+            <label
+              >搜尋<input
+                id="search"
+                type="search"
+                placeholder="搜尋原文、重點或記事本" /></label
+            ><label>從<input id="from" type="date" /></label
+            ><label>到<input id="to" type="date" /></label>
+          </div>
+          <p id="library-status" role="status"></p>
+          <label>Tag<input id="tag" placeholder="輸入 Tag 篩選" /></label>
+          <div id="notes"></div>
+          <button id="more" class="secondary" hidden>載入更多筆記</button
+          ><button id="refresh" class="secondary">重新載入</button>
+          <div id="note-editor" class="info-panel" hidden>
+            <h2>編輯確認後的內容</h2>
+            <p class="muted">首次原文保留。保存時會檢查 GitHub 版本。</p>
+            <div id="edit-fields"></div>
+            <button id="edit-save" class="primary">保存修改</button
+            ><button id="edit-cancel" class="secondary">關閉</button>
+            <p id="edit-status" role="status"></p>
+          </div>
+          <button id="export" class="secondary">匯出已載入筆記 JSON</button
+          ><button id="clear" class="text-button">清除本機草稿</button>
+        </section>
+        <section id="review" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">需要的時候，再回頭看看。</span>
+            <h1>讓經驗彼此對話</h1>
+            <p>
+              選一段時間，重新理解你留下的事。<br />不一定要有結論，也不一定要變成行動。
+            </p>
+          </div>
+          <div class="info-panel">
+            <h2>選擇想重新理解的經驗</h2>
+            <label for="review-intent">想關注什麼？（選填）</label
+            ><textarea
+              id="review-intent"
+              maxlength="3000"
+              placeholder="例如：今天哪些觀點改變了我的想法？"
+            ></textarea>
+            <div id="review-sources"></div>
+            <button id="review-generate" class="primary">
+              請 Gemini 協助回顧
+            </button>
+            <p class="muted">最多 20 篇、40,000 字元。只送出選取的筆記。</p>
+          </div>
+          <div id="review-result" class="info-panel" hidden></div>
+        </section>
+        <section id="plan" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">好奇心，也可以只是好奇心。</span>
+            <h1>接下來，想往哪裡？</h1>
+            <p>
+              可以是 2027，也可以只是下個星期。<br />不用現在就知道完整的答案。
+            </p>
+          </div>
+          <div class="info-panel">
+            <h2>先留下一個方向</h2>
+            <label for="direction">最近有什麼想探索的？（可選來源）</label
+            ><textarea
+              id="direction"
+              maxlength="3000"
+              placeholder="我想多了解……"
+            ></textarea>
+            <div id="plan-sources"></div>
+            <button id="plan-generate" class="primary">
+              與 Gemini 探索方向
+            </button>
+            <p class="muted">可以沒有完整目標。資料不足時，先保留問題。</p>
+          </div>
+          <div id="plan-result" class="info-panel" hidden></div>
+        </section>
+        <div class="service-tools">
+          <button id="check" class="text-button">檢查服務連線</button>
+          <p id="service-status" role="status"></p>
+        </div>
+        <footer>
+          <span>My Learning Journey</span
+          ><span>DevFest 是第一筆紀錄，而不是最後一筆。</span>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="client.js"></script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["fact", "observation", "inference", "suggestion"]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "maxItems": 20,
+            "minItems": 1
+          }
+        },
+        "required": ["kind", "text", "sourceIds"],
+        "additionalProperties": false
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "optionalDirections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["fact", "observation", "inference", "suggestion"]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "maxItems": 20,
+            "minItems": 1
+          }
+        },
+        "required": ["kind", "text", "sourceIds"],
+        "additionalProperties": false
+      },
+      "maxItems": 20,
+      "minItems": 0
+    },
+    "suggestedQuestion": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "title",
+    "observations",
+    "openQuestions",
+    "optionalDirections",
+    "suggestedQuestion"
+  ],
+  "additionalProperties": false
+}
