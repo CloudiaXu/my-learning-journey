@@ -222,16 +222,16 @@ function noteFromInput_(p, existing) {
     ai = JSON.parse(JSON.stringify(p.ai));
     ai.confirmedAt = new Date().toISOString();
   }
+  if (ai) validateMediaOutput_(ai.proposal, {
+    rawContent: p.rawContent,
+    attachments: attachments,
+    content: existing ? existing.content : null,
+    conversation: conversation,
+  });
   if (existing) {
     if (existing.rawContent !== p.rawContent)
       fail_("IMMUTABLE_RAW", "首次原文不可覆寫；請將補充內容另存新筆記。");
     if (ai) {
-      validateMediaOutput_(ai.proposal, {
-        rawContent: p.rawContent,
-        attachments: attachments,
-        content: existing.content,
-        conversation: conversation,
-      });
       if (existing.ai) {
         if (history.length >= 10)
           fail_(
