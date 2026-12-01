@@ -380,7 +380,11 @@ async function saveCapture(andOrganize = false) {
     notify("原始素材已保存，AI 可以晚點再整理。");
     renderLibrary();
     renderSources();
-    if (andOrganize) await organizeSaved(saved);
+    if (andOrganize) {
+      location.hash = "library";
+      openEditor(saved);
+      await organizeSaved(saved);
+    }
     return saved;
   } catch (e) {
     if (
@@ -530,56 +534,7 @@ function renderLibrary() {
         "raw-state",
       ),
     );
-    const assets = n("div", undefined, "saved-media");
-    for (const asset of r.attachments || []) {
-      const button = n(
-        "button",
-        (asset.mimeType.startsWith("image/") ? "看照片：" : "聽音訊：") +
-          asset.name,
-        "secondary",
-      );
-      button.onclick = async () => {
-        button.disabled = true;
-        try {
-          const file = await rpc("getAttachment", r.id, asset.id);
-          const bytes = Uint8Array.from(atob(file.data), (x) =>
-              x.charCodeAt(0),
-            ),
-            blob = new Blob([bytes], { type: file.mimeType });
-          const figure = n("figure");
-          if (/image\/(jpeg|png|webp)/.test(asset.mimeType)) {
-            const img = n("img");
-            img.alt = asset.name;
-            img.src = URL.createObjectURL(blob);
-            img.onload = () => URL.revokeObjectURL(img.src);
-            figure.append(img);
-          } else if (asset.mimeType.startsWith("audio/")) {
-            const audio = n("audio");
-            audio.controls = true;
-            audio.src = URL.createObjectURL(blob);
-            figure.append(audio);
-          }
-          const dl = n("button", "下載原始檔", "text-button");
-          dl.onclick = () => media.download(blob, asset.name);
-          figure.append(
-            n(
-              "figcaption",
-              asset.name +
-                " · 原始檔 " +
-                (asset.size / 1024).toFixed(1) +
-                " KiB",
-            ),
-            dl,
-          );
-          assets.append(figure);
-          button.hidden = true;
-        } catch (e) {
-          error(e);
-          button.disabled = false;
-        }
-      };
-      assets.append(button);
-    }
+    const assets = renderSavedMedia(r);
     card.append(assets);
     const links = n("div", undefined, "saved-links");
     for (const link of r.links || []) {
@@ -676,6 +631,61 @@ async function loadNotes(more = false) {
     $("more").disabled = false;
   }
 }
+function renderSavedMedia(record, autoPreview = false) {
+  const assets = n("div", undefined, "saved-media");
+    for (const asset of record.attachments || []) {
+      const button = n(
+        "button",
+        (asset.mimeType.startsWith("image/") ? "看照片：" : "聽音訊：") +
+          asset.name,
+        "secondary",
+      );
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          const file = await rpc("getAttachment", record.id, asset.id);
+          const bytes = Uint8Array.from(atob(file.data), (x) =>
+              x.charCodeAt(0),
+            ),
+            blob = new Blob([bytes], { type: file.mimeType });
+          const figure = n("figure");
+          if (/image\/(jpeg|png|webp)/.test(asset.mimeType)) {
+            const img = n("img");
+            img.alt = asset.name;
+            img.src = URL.createObjectURL(blob);
+            img.onload = () => URL.revokeObjectURL(img.src);
+            figure.append(img);
+          } else if (asset.mimeType.startsWith("audio/")) {
+            const audio = n("audio");
+            audio.controls = true;
+            audio.src = URL.createObjectURL(blob);
+            figure.append(audio);
+          }
+          const dl = n("button", "下載原始檔", "text-button");
+          dl.onclick = () => media.download(blob, asset.name);
+          figure.append(
+            n(
+              "figcaption",
+              asset.name +
+                " · 原始檔 " +
+                (asset.size / 1024).toFixed(1) +
+                " KiB",
+            ),
+            dl,
+          );
+          assets.append(figure);
+          button.hidden = true;
+        } catch (e) {
+          error(e);
+          button.disabled = false;
+        }
+      };
+      assets.append(button);
+      if (autoPreview && /image\/(jpeg|png|webp)/.test(asset.mimeType)) button.onclick();
+    }
+
+  return assets;
+}
 function openEditor(item, restored = false, proposal = null, ai = null) {
   if (editPending && !restored) {
     notify("請先重試或確認上一筆編輯結果。");
@@ -685,6 +695,7 @@ function openEditor(item, restored = false, proposal = null, ai = null) {
   const content = restored
     ? draft.edit.content
     : proposal || item.record.content;
+  $("edit-original-media").replaceChildren(renderSavedMedia(item.record, true));
   const root = $("edit-fields");
   contentFields(root, content, "edit-");
   const label = n("label", "整理重點"),
