@@ -28,3 +28,19 @@ clasp 已完成登入、建立、push 與 deployment。Script Properties 由使�
 - [Structured output](https://ai.google.dev/gemini-api/docs/structured-output)：支援子集合不取代語意與來源驗證。
 - [Apps Script Web Apps](https://developers.google.com/apps-script/guides/web)：執行者與存取限制。
 - [GitHub Contents API](https://docs.github.com/en/rest/repos/contents)：更新帶 sha、Base64 內容。
+
+
+## 2026-12-01 真實 Web App 實測
+
+在已完成本人登入及授權的 `/exec` 頁面直接操作，未讀取或顯示 Script Properties 的秘密。
+
+- 檢查服務連線：GitHub 顯示「私人 Repository ✓」，Gemini 顯示「available」。這只證明模型查詢可用，不能作為整理成功的證據。
+- 使用明確標示的合成筆記，點 AI 整理：兩次獨立操作均收到 HTTP 503；每次後端有界重試仍未取得有效提案。未把失敗誤報為成功。
+- AI 失敗後，原文仍存在且可直接保存。
+- 直接保存：UI 收到 GitHub 寫入確認；Library 顯示一篇測試筆記。
+- 按 Library「重新載入」：遠端重新讀回同篇合成筆記，原文完整。
+- 留下一篇「串接驗證用合成筆記」作為實測紀錄。第二次 AI 重試內容僅為瀏覽器草稿，未保存。
+
+結論：GitHub 真實讀寫與 AI 失敗降級路徑已驗證；Gemini 真正的 Structured Output、提案確認保存與回顧／規劃仍未通過真實測試，需待整理請求可成功回應後繼續驗證。不再將整個串接狀態一概標為未知。
+
+實測畫面：live-gemini-503.jpg。

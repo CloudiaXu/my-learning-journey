@@ -14,3 +14,6 @@
 也可於編輯器選 `verifySetup_` 執行，只記錄安全狀態，不記錄 Key、Token、AI 文字，也不建立測試筆記；會實際呼叫一次 Gemini，因此有少量 API 用量。
 
 在完成真實驗收前，不把本機 Mock 與部署成功當作真實資料串接驗收。
+
+
+2026-12-01 後續實測：本人 Web App 已可進入；GitHub 私人狀態檢查、直接保存與遠端重新載入通過。Gemini 模型查詢可用，但兩次整理操作皆回傳 HTTP 503；尚未通過真正的 AI 提案驗收。詳見 backend-verification.md。
