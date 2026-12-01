@@ -47,3 +47,17 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 - **記事內容會去哪？** 直接保存傳到私人 GitHub；只有使用 AI 時才把原文／選入資料與 Prompt 傳至 Gemini。先閱讀適用的 [Gemini 條款](https://ai.google.dev/gemini-api/terms)。
 - **私人 repo 是否等於離線？** 資料仍由供應商託管；Script 編輯者可看 Properties。共用裝置請清除草稿並先匯出備份。
 - **活動後怎麼繼續？** 改 Collection 記事本名稱，繼續自然記事。有需要才回顧或選來源探索 2027，不要求每日填表或設定目標。
+
+## Workshop 教材
+
+建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。講師使用 [90 分鐘流程](docs/instructor-guide.md) 與 [助教排錯手冊](docs/troubleshooting.md)。
+
+必做：私人 repo、本人部署、第一篇直接保存、AI 整理或明確標示的示範、基本 UI 客製化。回顧與規劃為選做，學員不需在 90 分鐘內完成個人成長系統。
+
+- [UI 客製化 Prompt](docs/customization-prompts.md)
+- [無 API 備援模式](docs/demo-mode.md)
+- [虛構筆記／整日回顧／2027 規劃](examples/README.md)
+- [自由記事與反思提示](templates/note.md)
+- [活動後繼續使用](docs/after-devfest.md)
+
+這個 Repository 依擁有者要求維持 private，尚未開放成全班可取用的公開 Template；班級存取與正式發布需另行安排。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/backend-verification.md)。
