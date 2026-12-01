@@ -8,7 +8,8 @@ test("Apps Script build embeds assets instead of relative web URLs", () => {
   const html = read("dist/apps-script/Index.html");
   assert.ok(html.includes("include_('Styles')"));
   assert.ok(html.includes("include_('Client')"));
-  assert.equal(/(?:src|href)="(?:client.js|style.css)"/.test(html), false);
+  assert.ok(html.includes("include_('Media')"));
+  assert.equal(/(?:src|href)="(?:client.js|media.js|style.css)"/.test(html), false);
 });
 test("bundled backend compiles and default deployment is private", () => {
   new vm.Script(read("dist/apps-script/Code.gs"));

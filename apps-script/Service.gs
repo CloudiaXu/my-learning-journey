@@ -6,6 +6,7 @@ function saveNote(p) {
       if (!object_(p)) fail_("VALIDATION", "筆記資料不正確。");
       var old = existingRecord_(c, "notes", p.id),
         record = noteFromInput_(p, old && old.record);
+      if (record.attachments.length) verifyAssetsExist_(c, record.attachments);
       return writeRecord_(c, record, p, old);
     });
   });
@@ -54,7 +55,13 @@ function context_(c, selected) {
       record = loaded.record;
     var content =
       record.kind === "notes"
-        ? { rawContent: record.rawContent, confirmed: record.content }
+        ? {
+            rawContent: record.rawContent,
+            confirmed: record.content,
+            attachments: record.attachments || [],
+            links: record.links || [],
+            conversation: record.conversation || [],
+          }
         : record.body;
     var entry = {
       id: record.id,
@@ -83,13 +90,24 @@ function generateReport_(task, p) {
     fail_("NO_SOURCES", "請先選擇至少一篇筆記。");
   if (task === "planning" && !sources.length && !p.intent.trim())
     fail_("NO_SOURCES", "先選擇一篇來源，或留下一個想探索的方向。");
-  var result = gemini_(
+  var media = mediaForRecords_(
     c,
+    sources
+      .filter(function (s) {
+        return s.kind === "notes";
+      })
+      .map(function (s) {
+        return { id: s.id, attachments: s.content.attachments };
+      }),
+  );
+  var result = gemini_(
+    modelForMedia_(c, media),
     task,
     { intent: p.intent, sources: sources },
     sources.map(function (s) {
       return s.id;
     }),
+    media,
   );
   result.sources = sources.map(function (s) {
     return { id: s.id, kind: s.kind, sha: s.sha };

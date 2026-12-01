@@ -2,7 +2,7 @@
 
 記事、記判斷、改流程。一個讓你更容易理解自己的個人學習記事本。DevFest 是第一筆紀錄，而不是最後一筆。
 
-正式版使用 HTML／CSS／Vanilla JS、Google Apps Script、Gemini API 與私人 GitHub Repository。直接保存不需要 Gemini；AI 整理是可修改、確認後才保存的提案。回顧與未來規劃為選用功能。
+正式版使用 HTML／CSS／Vanilla JS、Google Apps Script、Gemini API 與私人 GitHub Repository。照片、語音、文字與 URL 都可獨立記事；「留下這一刻」先保存原始素材，不需要 Gemini。AI 整理是可修改、確認後才保存的提案。回顧與未來規劃為選用功能。
 
 ## Quick Start
 
@@ -10,13 +10,15 @@
 2. 依 [clasp 部署指南](docs/deploy-clasp.md)登入 Google、建立新 Apps Script 專案。
 3. 在 Script Properties 填入 OWNER_EMAIL、GitHub 設定與 Token；Gemini Key／Model 可稍後再填。
 4. `npm run check`、`clasp push`，部署成以本人執行、僅本人可存取的 Web App。
-5. 先直接保存第一篇，再設定 Gemini，體驗整理、修改與確認保存。
+5. 不填文字，只放一張自有圖片，按「留下這一刻」。之後從 Library 體驗 Gemini 整理、修改與確認保存。
 
 **程式與本機模擬測試不等於雲端已部署。** 真實 Google 授權、Script Properties、Gemini 相容性與私人部署需依指南驗收。不要在前端、聊天、GitHub 或測試 fixture 填真實憑證。
 
 ## 功能
 
-- 自由記事、本機草稿復原、下載草稿；AI 失敗仍可直接保存。
+- 文字、拍照／圖片／截圖、音訊、URL 與混合記事；文字不是必填。
+- 原始素材先保存、IndexedDB Blob 草稿復原、逐檔重試與原檔下載；AI 失敗不丟素材。
+- 對單篇記事與 AI 討論，選擇保存對話；人與 AI 的角色分離。
 - Gemini Structured Output 與後端契約驗證，原文／確認內容／AI 提案分離。
 - 私人 GitHub Markdown 儲存；冪等重試、未知提交結果復原、SHA 衝突檢查。
 - Library 時間軸、已載入範圍內的日期／關鍵字／Tag 篩選、內容檢視與編輯。
@@ -52,7 +54,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。講師使用 [90 分鐘流程](docs/instructor-guide.md) 與 [助教排錯手冊](docs/troubleshooting.md)。
 
-必做：私人 repo、本人部署、第一篇直接保存、AI 整理或明確標示的示範、基本 UI 客製化。回顧與規劃為選做，學員不需在 90 分鐘內完成個人成長系統。
+必做：私人 repo、本人部署、只拍一張照片也能完成保存、之後再做 Gemini 圖文整理或明確標示的示範、基本 UI 客製化。語音／混合輸入、回顧與規劃為選做。回顧與規劃為選做，學員不需在 90 分鐘內完成個人成長系統。
 
 - [UI 客製化 Prompt](docs/customization-prompts.md)
 - [無 API 備援模式](docs/demo-mode.md)
@@ -61,3 +63,10 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 - [活動後繼續使用](docs/after-devfest.md)
 
 這個 Repository 依擁有者要求維持 private，尚未開放成全班可取用的公開 Template；班級存取與正式發布需另行安排。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/backend-verification.md)。
+
+
+## 多模態 Capture
+
+當下只需要記事，有空再回顧，需要時才規劃。[操作指南](docs/multimodal-guide.md)／[架構與 GitHub、Drive 取捨](docs/multimodal-design.md)。原始檔預設存在私人 GitHub，不新增 Drive 授權；每篇最多 4 檔、每檔 5 MiB、合計 10 MiB。原圖不自動壓縮，不把 Base64 放進 Markdown。大型／長期大量媒體需另評估 Drive adapter。
+
+Gemini 模型可用 GEMINI_IMAGE_MODEL、GEMINI_AUDIO_MODEL、GEMINI_MULTIMODAL_MODEL 分別覆寫；未設則沿用 GEMINI_MODEL。只有保存了 URL、未取得網頁內容時，不會摘要文章。

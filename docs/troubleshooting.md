@@ -22,3 +22,6 @@
 課堂排錯順序：GitHub repo／Token → Properties → 部署與本人權限 → Gemini → UI。不要用分享登入狀態、公開 Web App、共用密鑰或移除驗證作為捷徑。
 
 clasp 是管理程式碼與部署的工具；`clasp run` 另有 API executable 與授權前提。這個專案不以它作為預設真實驗收方式。請在本人已授權的 Web App 點服務檢查，或在編輯器執行 verifySetup_，不宣稱 deploy 成功等於所有 API 已成功。
+
+
+多模態排錯：MEDIA_TYPE 檢查實際格式與檔案內容；HEIC 可以原檔保存，但瀏覽器預覽可能不支援，可下載原檔或用 Gemini。MEDIA_LIMIT／CONTEXT_LIMIT 減少檔案大小／數量，不擅自壓縮或刪原圖。MEDIA_MISSING 檢查草稿原檔、遠端 blob 與 SHA256；不要把缺檔當成已完成。麥克風被 iframe／瀏覽器拒絕時，改用音訊檔上傳。IndexedDB 無法保存時，先下載／保留原檔再排錯。上傳已成功但 Note 未確認時，使用原草稿重試，不清除遠端素材。

@@ -32,3 +32,14 @@ UI customization can change CSS tokens, layout and text, but preserve DOM IDs, R
 Run `npm run check` (syntax, build, Node built-in tests). No npm dependencies are needed for application/test runtime. Tests fake Google services and verify conversion, ownership, replay, uncertain commits, SHA conflicts, AI failure/limits and citations. When changing contracts or service calls add regression cases. Verify UI in browser at desktop and mobile sizes, including errors and loading. Cloud OAuth, deployment access and real Gemini API behavior require a separate live smoke test; never report mock tests as live API verification.
 
 Use clasp for deployment. Keep credentials outside the repo. Check git diff and commit only task files. Push to CloudiaXu/my-learning-journey; do not include Worklog history. This repository is private and should remain so unless the user explicitly changes that preference.
+
+
+## Multimodal v2
+
+Original media lives in private GitHub assets/{noteId}/{assetId}.ext, never inline Base64 in Markdown. 5 MiB/file, 10 MiB/note or AI request, 4 files. These are app budgets, not vendor guarantees. Preserve original bytes, hashes and stable references. Media upload retries are deterministic, never overwrite different bytes. Do not auto-delete unreferenced uploads or originals.
+
+Note v2 permits empty rawContent if media, URL or human conversation exists; v1 remains readable. Preserve existing immutable raw text, attachments and links. Conversation history is append-only; confirmed AI generations retain aiHistory. Blob drafts use IndexedDB; metadata only in localStorage. Never silently compress originals.
+
+External slide/image/unknown audio knowledge is not personal endorsement. Only explicit user text, self-origin audio, conversation or confirmed judgments can support personal judgments; validate photo-only output accordingly. Transcript asset IDs must reference real audio. URLs remain not_fetched; do not fetch arbitrary URLs or invent article content. Keep runtime media total bounded for Capture, Review, Plan and Discussion.
+
+Build includes Media.html in addition to prior five files. Backend module Media.gs manages staging, integrity, fetch and source-limited multimodal processing. discussion.md and discussion-output.schema.json are a separate task contract. No new Drive/microphone OAuth scopes. Microphone is a browser user action, capability-dependent; show audio-upload fallback without weakening privacy settings.

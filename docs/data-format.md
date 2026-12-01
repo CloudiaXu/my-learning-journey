@@ -15,3 +15,12 @@ AI 來源包含 model、generatedAt、promptVersion（system 與 task Prompt blo
 限制：一篇原文 20,000 字元；選入 Context 最多 20 筆、序列化後 40,000 字元；Library 一次 30 筆，最多列舉 2,000 筆（Git Tree 被截斷時會報錯）。沒有靜默截斷、向量搜尋或自動全庫分析。
 
 草稿與待確認 payload 存於瀏覽器 localStorage，不存憑證。編輯視窗及尚未保存的回顧／規劃也應先備份再關閉；網路結果不明時請不要直接生成新一份。GitHub 的 Git 歷史會保留舊版內容，刪除目前檔案不代表從所有歷史抹除。
+
+
+## Note v2（多模態）
+
+v1 仍可讀；更新後寫入 v2。rawContent 可空，attachments／links／人類 conversation 任一可構成有效記事。attachments 是原始檔的 provider、id、path、sha、sha256、mimeType、size、name、origin；二進位檔在私人 assets/，不含於 Markdown。source origin self／external／unknown 不應被 AI 擅自推定。
+
+新增 content.externalKnowledge、expressedThoughts、transcripts（assetId、text、uncertainties）、uncertainties。processing 持久化狀態為 raw_saved／ai_confirmed；上傳／AI 處理中與失敗狀態由頁面及草稿呈現。aiHistory 保留先前已確認提案，最多 10 次。conversation 保留 user／assistant 與 AI model／Prompt version，可追加、不可改寫已保存對話。
+
+原始附件與連結不可在編輯確認內容時被覆寫；後端驗證附件存在、hash與來源，更新仍須 expectedSha。未引用的上傳不自動清除。大型原檔讀取走 Git Blobs API，不依賴 Contents API 內嵌回傳。URLs 固定 not_fetched，沒有文章內容就沒有摘要。

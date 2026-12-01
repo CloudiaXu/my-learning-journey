@@ -4,7 +4,7 @@
 
 ## 1. 建立新專案
 
-維護者使用 Node 20 以上；學員也可手動複製 `dist/apps-script/` 的五個檔案。
+維護者使用 Node 20 以上；學員也可手動複製 `dist/apps-script/` 的六個檔案。
 
 ```sh
 npm run check
@@ -33,6 +33,7 @@ clasp 授權是管理 Apps Script 專案的權限，不等於 Gemini API Key，�
 | GEMINI_API_KEY | 自己在 Google AI Studio 建立的 Key |
 | GEMINI_MODEL | AI Studio 中目前可用、支援 generateContent 與 Structured Output 的完整模型 ID |
 | TIME_ZONE | Asia/Taipei |
+| GEMINI_IMAGE_MODEL / GEMINI_AUDIO_MODEL / GEMINI_MULTIMODAL_MODEL | 選填：依媒體覆寫模型，未設定則沿用 GEMINI_MODEL |
 | DEMO_MODE | false；API 無法使用時可設 true，所有結果明確標示模擬 |
 
 不寫死模型預設值。用目前帳戶可見模型，並檢查模型生命週期。程式的「檢查服務連線」能檢查 repo 私人狀態及模型支援 generateContent；**真正的 Structured Output 相容性仍要點一次整理實測**。
@@ -86,3 +87,6 @@ npx @google/clasp deploy --deploymentId YOUR_DEPLOYMENT_ID --description 'Update
 - NETWORK／結果未確認：按原本的重試按鈕，會保留相同 id／requestId；先去 Library 重新載入查看，避免另存重複。
 - 已載入範圍搜尋：Library 每頁 30 筆，按「載入更多」擴大範圍。Plan 最初載入 30 份回顧，不宣稱無上限全庫搜尋。
 - 靜態預覽：`web/` 頁面沒有 `google.script.run`，會顯示未連線並停用保存；部署版才會連接服務。
+
+
+多模態部署多一份 Media.html，請重新 build 並 push 六個檔案。沒有新增 OAuth scopes，不需要新增 Drive 權限。Cloud smoke test 加入：空白文字＋一張自有照片可先保存、晚點整理、不產生個人判斷、原檔可下載且 SHA256 一致。詳見 multimodal-guide.md。

@@ -11,12 +11,16 @@ function apiSchema_(schema) {
         result[k][name] = apiSchema_(v[name]);
       });
     } else if (k === "items") result[k] = apiSchema_(v);
+    else if (k === "required" && schema.properties)
+      result[k] = Object.keys(schema.properties);
     else result[k] = v;
   });
   return result;
 }
 function prompt_(c, name) {
-  if (["system", "capture", "review", "planning"].indexOf(name) < 0)
+  if (
+    ["system", "capture", "review", "planning", "discussion"].indexOf(name) < 0
+  )
     fail_("VALIDATION", "未知的 Prompt。");
   var f = readFile_(c, "prompts/" + name + ".md");
   if (!f || f.text.length > 16000)
@@ -52,7 +56,8 @@ function checkModel_(c) {
     fail_("AI_CONFIG", "此模型不支援 generateContent。");
   return "available";
 }
-function gemini_(c, task, input, ids) {
+function gemini_(c, task, input, ids, media) {
+  media = media || [];
   if (c.demo) return demoProposal_(task, input, ids);
   if (!c.key || !c.model)
     fail_("AI_CONFIG", "請設定 GEMINI_API_KEY 與 GEMINI_MODEL；仍可直接保存。");
@@ -62,13 +67,37 @@ function gemini_(c, task, input, ids) {
     systemInstruction: {
       parts: [{ text: system.text + "\n\n" + taskPrompt.text }],
     },
-    contents: [{ role: "user", parts: [{ text: JSON.stringify(input) }] }],
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: JSON.stringify(input) }].concat(
+          media.reduce(function (parts, asset) {
+            return parts.concat([
+              {
+                text: JSON.stringify({
+                  assetId: asset.id,
+                  noteId: asset.noteId || null,
+                  origin: asset.origin,
+                  mimeType: asset.mimeType,
+                }),
+              },
+              { inlineData: { mimeType: asset.mimeType, data: asset.data } },
+            ]);
+          }, []),
+        ),
+      },
+    ],
     generationConfig: {
       responseMimeType: "application/json",
       responseJsonSchema: apiSchema_(SCHEMAS_[task]),
       maxOutputTokens: 8192,
     },
   };
+  if (
+    Utilities.newBlob(JSON.stringify(payload)).getBytes().length >
+    18 * 1024 * 1024
+  )
+    fail_("CONTEXT_LIMIT", "本次 AI 請求過大，請減少素材。");
   var response;
   for (var attempt = 0; attempt < 2; attempt++) {
     try {
@@ -174,6 +203,12 @@ function demoProposal_(task, input, ids) {
       openQuestions: [],
       optionalDirections: [],
       suggestedQuestion: "這些紀錄中，哪一段是你現在想重新理解的？",
+    };
+  else if (task === "discussion")
+    p = {
+      reply: "這是固定示範回覆，尚未分析你的素材或問題。",
+      suggestedQuestion: "你現在最想保留哪一段想法？",
+      relatedNoteIds: [],
     };
   else
     p = {

@@ -4,7 +4,7 @@
 
 ## 必做：換色彩與字體
 
-> 只修改 web/style.css 的 CSS Variables，改為我喜歡的藍灰底、深藍文字與清楚的按鈕對比。字體使用系統可用字體，不引入遠端追蹤或套件。保留 DOM ID、RPC、事件、草稿、pending payload 與所有安全呈現邏輯。確認 390px 手機不橫向溢出，鍵盤 focus 清楚。
+> 只修改 web/style.css 的 CSS Variables，改為我喜歡的藍灰底、深藍文字與清楚的按鈕對比。字體使用系統可用字體，不引入遠端追蹤或套件。保留 DOM ID、RPC、事件、草稿、IndexedDB 原始 Blob、上傳狀態、pending payload 與所有安全呈現邏輯。確認 390px 手機不橫向溢出，鍵盤 focus 清楚。
 
 ## 選做：閱讀舒適度
 

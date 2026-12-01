@@ -23,6 +23,10 @@ http
             "listNotes",
             "listReviews",
             "organizeCapture",
+            "stageAttachment",
+            "getAttachment",
+            "organizeNote",
+            "discussNote",
             "generateReview",
             "generatePlan",
             "saveReview",
@@ -40,7 +44,11 @@ http
         return;
       }
       const name = req.url.split("?")[0];
-      if (!["/", "/index.html", "/style.css", "/client.js"].includes(name)) {
+      if (
+        !["/", "/index.html", "/style.css", "/client.js", "/media.js"].includes(
+          name,
+        )
+      ) {
         res.writeHead(404);
         res.end();
         return;
@@ -74,6 +82,6 @@ http
       res.end(JSON.stringify({ ok: false, error: { message: e.message } }));
     }
   })
-  .listen(4176, "127.0.0.1", () =>
+  .listen(Number(process.env.MLJ_FIXTURE_PORT || 4176), "127.0.0.1", () =>
     console.log("Browser fixture: http://127.0.0.1:4176 (memory only)"),
   );

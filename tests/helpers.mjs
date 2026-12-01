@@ -35,8 +35,14 @@ export function fixture() {
     Utilities: {
       getUuid: () => crypto.randomUUID(),
       Charset: { UTF_8: "utf8" },
-      DigestAlgorithm: { SHA_256: "sha256" },
-      computeDigest: (_, s) => crypto.createHash("sha256").update(s).digest(),
+      DigestAlgorithm: { SHA_256: "sha256", SHA_1: "sha1" },
+      computeDigest: (algorithm, s) =>
+        Array.from(
+          crypto
+            .createHash(algorithm)
+            .update(typeof s === "string" ? s : Buffer.from(s))
+            .digest(),
+        ),
       base64EncodeWebSafe: (b) => Buffer.from(b).toString("base64url"),
       base64Encode: (s) => Buffer.from(s).toString("base64"),
       base64Decode: (s) => Buffer.from(s, "base64"),
@@ -86,14 +92,30 @@ export function fixture() {
             tree: [...files.keys()].map((path) => ({ path, type: "blob" })),
             truncated: false,
           });
+        if (path.startsWith("/git/blobs/")) {
+          const sha = path.slice("/git/blobs/".length),
+            entry = [...files.values()].find((e) => e.sha === sha);
+          if (!entry) return response(404, {});
+          const bytes = entry.bytes || Buffer.from(entry.text);
+          return response(200, {
+            encoding: "base64",
+            content: bytes.toString("base64"),
+            size: bytes.length,
+            sha,
+          });
+        }
         const file = decodeURIComponent(path.replace("/contents/", ""));
         if (opts.method === "get")
           return files.has(file)
             ? response(200, {
                 type: "file",
-                size: files.get(file).text.length,
+                size: (
+                  files.get(file).bytes || Buffer.from(files.get(file).text)
+                ).length,
                 encoding: "base64",
-                content: Buffer.from(files.get(file).text).toString("base64"),
+                content: (
+                  files.get(file).bytes || Buffer.from(files.get(file).text)
+                ).toString("base64"),
                 sha: files.get(file).sha,
               })
             : response(404, {});
@@ -102,9 +124,16 @@ export function fixture() {
             old = files.get(file);
           if ((old && old.sha !== p.sha) || (!old && p.sha))
             return response(409, {});
+          const bytes = Buffer.from(p.content, "base64");
+          writes++;
           const entry = {
-            text: Buffer.from(p.content, "base64").toString("utf8"),
-            sha: String(++writes).padStart(40, "0"),
+            bytes,
+            text: bytes.toString("utf8"),
+            sha: crypto
+              .createHash("sha1")
+              .update("blob " + bytes.length + "\0")
+              .update(bytes)
+              .digest("hex"),
           };
           files.set(file, entry);
           return response(201, { content: { sha: entry.sha } });
@@ -114,7 +143,7 @@ export function fixture() {
     },
   });
   context.SCHEMAS_ = Object.fromEntries(
-    ["capture", "review", "planning"].map((k) => [
+    ["capture", "review", "planning", "discussion"].map((k) => [
       k,
       JSON.parse(
         fs.readFileSync(
@@ -124,13 +153,13 @@ export function fixture() {
       ),
     ]),
   );
-  for (const name of ["Core", "Config", "GitHub", "Gemini", "Service"])
+  for (const name of ["Core", "Config", "GitHub", "Media", "Gemini", "Service"])
     vm.runInContext(
       fs.readFileSync(new URL("apps-script/" + name + ".gs", base), "utf8"),
       context,
       { filename: name + ".gs" },
     );
-  for (const name of ["system", "capture", "review", "planning"])
+  for (const name of ["system", "capture", "review", "planning", "discussion"])
     files.set("prompts/" + name + ".md", {
       text: fs.readFileSync(new URL("prompts/" + name + ".md", base), "utf8"),
       sha: "prompt-" + name,

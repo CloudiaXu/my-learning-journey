@@ -73,7 +73,8 @@ function doGet() {
   }
 }
 function include_(name) {
-  if (["Styles", "Client"].indexOf(name) < 0) fail_("ACCESS", "不支援的頁面。");
+  if (["Styles", "Client", "Media"].indexOf(name) < 0)
+    fail_("ACCESS", "不支援的頁面。");
   return HtmlService.createHtmlOutputFromFile(name).getContent();
 }
 function getAppConfig() {

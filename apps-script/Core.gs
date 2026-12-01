@@ -154,6 +154,10 @@ function emptyContent_() {
     actions: [],
     aiSuggestions: [],
     relatedNoteIds: [],
+    externalKnowledge: [],
+    expressedThoughts: [],
+    transcripts: [],
+    uncertainties: [],
   };
 }
 function noteFromInput_(p, existing) {
@@ -165,13 +169,45 @@ function noteFromInput_(p, existing) {
     "rawContent",
     "content",
     "ai",
+    "attachments",
+    "links",
+    "conversation",
   ]);
   var created = idDate_(p.id);
   text_(p.requestId, 100, "requestId", true);
   text_(p.collection, 100, "記事本", true);
-  text_(p.rawContent, MLJ_LIMITS_.raw, "原文", true);
+  text_(p.rawContent, MLJ_LIMITS_.raw, "原文", false);
+  var attachments = validateAttachments_(p.attachments || [], p.id),
+    links = validateLinks_(p.links || []);
+  var conversation = validateConversation_(
+    p.conversation || (existing && existing.conversation) || [],
+  );
+  if (
+    existing &&
+    JSON.stringify(
+      conversation.slice(0, (existing.conversation || []).length),
+    ) !== JSON.stringify(existing.conversation || [])
+  )
+    fail_("IMMUTABLE_RAW", "已保存的對話不可改寫，只能追加。");
+  if (
+    existing &&
+    (JSON.stringify(existing.attachments || []) !==
+      JSON.stringify(attachments) ||
+      JSON.stringify(existing.links || []) !== JSON.stringify(links))
+  )
+    fail_("IMMUTABLE_RAW", "原始素材與連結不可覆寫，請另存新記事。");
+  if (
+    !p.rawContent.trim() &&
+    !attachments.length &&
+    !links.length &&
+    !conversation.some(function (m) {
+      return m.role === "user";
+    })
+  )
+    fail_("VALIDATION", "寫一句話、放一張照片、音訊或連結，就能留下這一刻。");
   var content = validateOutput_("capture", p.content, []);
-  var ai = null;
+  var ai = null,
+    history = existing ? (existing.aiHistory || []).slice() : [];
   if (p.ai !== null && p.ai !== undefined) {
     exact_(p.ai, ["model", "generatedAt", "promptVersion", "proposal", "demo"]);
     text_(p.ai.model, 120, "model", true);
@@ -189,21 +225,58 @@ function noteFromInput_(p, existing) {
   if (existing) {
     if (existing.rawContent !== p.rawContent)
       fail_("IMMUTABLE_RAW", "首次原文不可覆寫；請將補充內容另存新筆記。");
-    ai = existing.ai;
+    if (ai) {
+      validateMediaOutput_(ai.proposal, {
+        rawContent: p.rawContent,
+        attachments: attachments,
+        content: existing.content,
+        conversation: conversation,
+      });
+      if (existing.ai) {
+        if (history.length >= 10)
+          fail_(
+            "HISTORY_LIMIT",
+            "已保留 10 次 AI 版本，請另存新記事保留更多探索。",
+          );
+        history.push(existing.ai);
+      }
+    } else ai = existing.ai;
     created = existing.createdAt;
   }
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "notes",
     id: p.id,
     createdAt: created,
     updatedAt: new Date().toISOString(),
     requestId: p.requestId,
-    title: content.title || p.rawContent.split("\n")[0].slice(0, 80),
+    title:
+      content.title ||
+      p.rawContent.split("\n")[0].slice(0, 80) ||
+      (attachments.length
+        ? attachments[0].mimeType.indexOf("audio/") === 0
+          ? "一段語音記事"
+          : "一張照片記事"
+        : links.length?"一個連結":"一段對話"),
     collection: p.collection,
-    source: { type: "manual", label: "", url: "" },
+    source: existing
+      ? existing.source
+      : {
+          type: attachments.length
+            ? "multimodal"
+            : links.length
+              ? "link"
+              : "manual",
+          label: "",
+          url: links.length ? links[0].url : "",
+        },
     rawContent: p.rawContent,
     content: content,
+    attachments: attachments,
+    links: links,
+    conversation: conversation,
+    processing: { state: ai ? "ai_confirmed" : "raw_saved" },
+    aiHistory: history,
     ai: ai,
   };
 }
@@ -213,11 +286,71 @@ function escapeHeading_(s) {
 function serialize_(record) {
   var body = "# " + escapeHeading_(record.title) + "\n\n";
   if (record.kind === "notes") {
-    body += "## 原始紀錄\n\n" + record.rawContent + "\n\n";
+    if (record.rawContent)
+      body += "## 原始紀錄\n\n" + record.rawContent + "\n\n";
+    if ((record.attachments || []).length)
+      body +=
+        "## 原始素材（私人附件）\n\n" +
+        record.attachments
+          .map(function (a) {
+            return (
+              "- " +
+              a.name.replace(/[\r\n]/g, " ") +
+              " — `" +
+              a.path +
+              "` (" +
+              a.mimeType +
+              ", " +
+              a.size +
+              " bytes, blob " +
+              a.sha +
+              ")"
+            );
+          })
+          .join("\n") +
+        "\n\n";
+    if ((record.links || []).length)
+      body +=
+        "## 連結（未擷取文章內容）\n\n" +
+        record.links
+          .map(function (l) {
+            return "- " + l.url;
+          })
+          .join("\n") +
+        "\n\n";
+    if ((record.content.transcripts || []).length)
+      body +=
+        "## 語音轉錄（AI 生成，可含不確定）\n\n" +
+        record.content.transcripts
+          .map(function (t) {
+            return (
+              "素材 " +
+              t.assetId +
+              "\n\n" +
+              t.text +
+              (t.uncertainties.length
+                ? "\n\n不確定：" + t.uncertainties.join("；")
+                : "")
+            );
+          })
+          .join("\n\n") +
+        "\n\n";
+    if ((record.conversation || []).length)
+      body +=
+        "## 對話紀錄（AI 回覆不等於個人判斷）\n\n" +
+        record.conversation
+          .map(function (m) {
+            return (m.role === "user" ? "使用者" : "AI") + "：" + m.text;
+          })
+          .join("\n\n") +
+        "\n\n";
     var c = record.content;
     [
       ["summary", "整理重點"],
       ["learnings", "學到的事"],
+      ["externalKnowledge", "外部知識（不代表使用者認同）"],
+      ["expressedThoughts", "使用者表達的想法"],
+      ["uncertainties", "尚待確認的辨識內容"],
       ["judgments", "個人判斷"],
       ["connections", "連結"],
       ["questions", "尚未解決的問題"],
@@ -264,7 +397,7 @@ function parseRecord_(markdown) {
   }
   if (
     !object_(r) ||
-    r.schemaVersion !== 1 ||
+    [1, 2].indexOf(r.schemaVersion) < 0 ||
     ["notes", "reviews", "plans"].indexOf(r.kind) < 0
   )
     fail_("DATA_FORMAT", "此筆記版本尚未支援。");
@@ -276,7 +409,14 @@ function parseRecord_(markdown) {
   if (r.createdAt !== idDate_(r.id) || !isFinite(Date.parse(r.updatedAt)))
     fail_("DATA_FORMAT", "筆記日期與 ID 不一致。");
   if (r.kind === "notes") {
-    text_(r.rawContent, MLJ_LIMITS_.raw, "rawContent", true);
+    text_(r.rawContent, MLJ_LIMITS_.raw, "rawContent", r.schemaVersion === 1);
+    if (r.schemaVersion === 2) {
+      validateAttachments_(r.attachments, r.id);
+      validateLinks_(r.links);
+      validateConversation_(r.conversation || []);
+      if (!r.rawContent.trim() && !r.attachments.length && !r.links.length && !(r.conversation||[]).some(function(m){return m.role==='user';}))
+        fail_("DATA_FORMAT", "記事沒有任何原始素材。");
+    }
     validateOutput_("capture", r.content, []);
   } else {
     text_(r.body, 30000, "body", true);
@@ -297,6 +437,9 @@ function submissionDigest_(p) {
     sources: p.sources || [],
     generated: p.generated || null,
     ai: p.ai || null,
+    attachments: p.attachments || [],
+    links: p.links || [],
+    conversation: p.conversation || [],
   };
   var bytes = Utilities.computeDigest(
     Utilities.DigestAlgorithm.SHA_256,
