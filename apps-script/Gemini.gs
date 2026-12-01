@@ -1,7 +1,9 @@
 function apiSchema_(schema) {
   var result = {};
   Object.keys(schema).forEach(function (k) {
-    if (k === "maxLength") return;
+    // Keep the provider's grammar small for nested review/plan outputs.
+    // The full limits remain enforced by validateOutput_ after generation.
+    if (["maxLength", "maxItems", "minItems"].indexOf(k) >= 0) return;
     var v = schema[k];
     if (k === "properties") {
       result[k] = {};
@@ -92,6 +94,19 @@ function gemini_(c, task, input, ids) {
     }
     if (status === 429)
       fail_("AI_QUOTA", "Gemini 額度或速率限制，請稍後再試或直接保存。");
+    if (status === 400) {
+      var providerMessage = "";
+      try {
+        providerMessage =
+          JSON.parse(response.getContentText()).error.message || "";
+      } catch (ignored) {}
+      // Classify structural errors without returning provider text or secrets.
+      if (/schema|too many states|constraint|nesting/i.test(providerMessage))
+        fail_(
+          "AI_SCHEMA",
+          "Gemini 拒絕輸出契約（HTTP 400）。請更新為簡化的部署版本；原文仍保留。",
+        );
+    }
     if (status === 400 || status === 401 || status === 403 || status === 404)
       fail_(
         "AI_CONFIG",

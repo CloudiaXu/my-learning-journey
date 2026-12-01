@@ -48,6 +48,12 @@ function error(e) {
   $("service-status").textContent = e.message || String(e);
   $("service-status").className = "status-error";
 }
+function clearServiceError() {
+  if ($("service-status").classList.contains("status-error")) {
+    $("service-status").textContent = "";
+    $("service-status").className = "";
+  }
+}
 function persist() {
   try {
     localStorage.setItem(KEY, JSON.stringify(draft));
@@ -74,8 +80,20 @@ function rpc(method, ...args) {
     google.script.run
       .withSuccessHandler((result) => {
         clearTimeout(waiting);
-        if (result?.ok) resolve(result.data);
-        else
+        if (result?.ok) {
+          if (
+            [
+              "organizeCapture",
+              "generateReview",
+              "generatePlan",
+              "saveNote",
+              "saveReview",
+              "savePlan",
+            ].includes(method)
+          )
+            clearServiceError();
+          resolve(result.data);
+        } else
           reject(
             Object.assign(
               new Error(result?.error?.message || "服務回應異常。"),

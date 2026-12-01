@@ -150,3 +150,44 @@ test("planning can explore intent without inventing source evidence", () => {
     "NO_SOURCES",
   );
 });
+
+test("provider grammar drops array bounds but full nested limits stay enforced", () => {
+  const f = fixture();
+  const schema = f.c.apiSchema_(f.c.SCHEMAS_.review);
+  function walk(s) {
+    assert.equal(s.maxItems, undefined);
+    assert.equal(s.minItems, undefined);
+    assert.equal(s.maxLength, undefined);
+    if (s.properties) Object.values(s.properties).forEach(walk);
+    if (s.items) walk(s.items);
+  }
+  walk(schema);
+  const output = {
+    title: "review",
+    observations: Array(21).fill({
+      kind: "fact",
+      text: "x",
+      sourceIds: ["id"],
+    }),
+    openQuestions: [],
+    optionalDirections: [],
+    suggestedQuestion: "",
+  };
+  assert.throws(() => f.c.validateOutput_("review", output, ["id"]));
+  output.observations = [{ kind: "fact", text: "x", sourceIds: [] }];
+  assert.throws(() => f.c.validateOutput_("review", output, ["id"]));
+});
+test("schema rejection is classified without exposing provider messages or secrets", () => {
+  const f = fixture();
+  f.c.prompt_ = () => ({ text: "prompt", sha: "sha" });
+  f.faults.push(
+    () => undefined,
+    () =>
+      f.response(400, {
+        error: { message: "Schema too complex: " + f.props.GEMINI_API_KEY },
+      }),
+  );
+  const result = f.c.organizeCapture("test");
+  assert.equal(result.error.code, "AI_SCHEMA");
+  assert.equal(JSON.stringify(result).includes(f.props.GEMINI_API_KEY), false);
+});

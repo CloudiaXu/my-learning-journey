@@ -2,7 +2,7 @@
 
 日期：2026-12-01。
 
-`npm run check`：前端語法、部署檔生成、25 項 Node 內建測試通過。所有測試使用模擬服務，沒有真實憑證。
+`npm run check`：前端語法、部署檔生成、28 項 Node 內建測試通過。所有測試使用模擬服務，沒有真實憑證。
 
 - 生成部署 HTML 必須嵌入 CSS／JS；後端 bundle 可編譯、manifest 預設僅本人。
 - Unicode／Markdown delimiter／HTML 原文無損轉換；格式與版本拒絕。
@@ -17,20 +17,20 @@
 
 瀏覽器透過 `tests/serve-fixture.mjs` 的記憶體服務，測試正式 `web/`：直接保存後 Library 找回；修改 AI 示範提案後確認保存；重載恢復草稿及提案；選筆記回顧並保存；Plan 選入該回顧並保存規劃。390px viewport 的 scrollWidth=390，沒有水平溢出。靜態正式預覽沒有 Apps Script 時顯示未連線，禁止保存。
 
-瀏覽器驗證沒有呼叫真正 Gemini 或在 GitHub 寫入測試筆記。preview-desktop.png 與 preview-mobile.png 是第一版原型的視覺證據，不是雲端串接驗收。
+上述記憶體 fixture 驗證沒有呼叫真正 Gemini 或在 GitHub 寫入測試筆記。preview-desktop.png 與 preview-mobile.png 是第一版原型的視覺證據，不是雲端串接驗收。
 
-clasp 已完成登入、建立、push 與 deployment。Script Properties 由使用者填寫後，仍需依 deploy-clasp.md 驗證真實模型／額度／Structured Output、GitHub 寫入及另一帳號拒絕存取。尚未宣告真實 API 已驗證通過。
+clasp 已完成登入、建立、push 與 deployment。初次部署時尚未完成真實 API 驗收；後續真實測試結果見下方。另一 Google 帳號的存取拒絕仍待另行實測，不能以本人成功登入取代。
 
 官方相容性來源：
 
 - [Gemini REST](https://ai.google.dev/api/generate-content)：v1beta models/{model}:generateContent。
-- [Google API discovery](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta)：GenerationConfig 的 responseJsonSchema／responseMimeType；送到 API 的 schema 移除 maxLength，由後端自行驗證。
+- [Google API discovery](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta)：GenerationConfig 的 responseJsonSchema／responseMimeType；送到 API 的 schema 移除 maxLength、minItems、maxItems，以降低 grammar 狀態數；後端仍使用完整契約驗證。
 - [Structured output](https://ai.google.dev/gemini-api/docs/structured-output)：支援子集合不取代語意與來源驗證。
 - [Apps Script Web Apps](https://developers.google.com/apps-script/guides/web)：執行者與存取限制。
 - [GitHub Contents API](https://docs.github.com/en/rest/repos/contents)：更新帶 sha、Base64 內容。
 
 
-## 2026-12-01 真實 Web App 實測
+## 2026-12-01 首次真實 Web App 實測（歷史紀錄）
 
 在已完成本人登入及授權的 `/exec` 頁面直接操作，未讀取或顯示 Script Properties 的秘密。
 
@@ -44,3 +44,20 @@ clasp 已完成登入、建立、push 與 deployment。Script Properties 由使�
 結論：GitHub 真實讀寫與 AI 失敗降級路徑已驗證；Gemini 真正的 Structured Output、提案確認保存與回顧／規劃仍未通過真實測試，需待整理請求可成功回應後繼續驗證。不再將整個串接狀態一概標為未知。
 
 實測畫面：live-gemini-503.jpg。
+
+
+## 更換模型後的真實驗收（最新）
+
+使用者更新 GEMINI_MODEL 後，直接在同一個私人 `/exec` Web App 測試，不讀取或更動秘密。以下均使用明確標示的合成資料，沒有把內容當作使用者的真實個人判斷。
+
+- Capture：原本失敗的合成筆記成功產生 AI 提案；修改 summary 後確認保存。Library 顯示修改後文字，再按重新載入取得遠端版本。
+- 原文保留；原始 ai.proposal 與使用者修改後的 content 分開保存。
+- Review 初次收到 HTTP 400。依官方 schema 複雜度說明，移除送往 API 的陣列界限以縮小 grammar；後端仍驗證筆數、長度與來源，不降低資料契約。
+- 以 clasp 更新相同 deployment 至第 5 版後，選兩篇合成筆記，回顧成功、引用通過驗證，修改標題並保存至 reviews。
+- Plan：選入剛保存的回顧，提供明確標示的虛構 2027 方向；成功產生保留不確定性的提案，修改標題並保存至 plans。
+- 修正前次 503 錯誤文字在成功後仍殘留於頁面的問題，成功的 AI／保存操作會清除過期錯誤。
+- 28 項本機測試通過，含 provider grammar 簡化後後端仍拒絕超量／無來源資料、錯誤分類不洩漏 provider 訊息或秘密。
+
+截圖：live-planning-success.jpg（真實規劃結果及 GitHub 保存確認）。Private repo 內保留兩篇合成筆記、一份合成回顧與一份虛構方向規劃作驗收紀錄；沒有將測試內容冒充真實經驗。
+
+結論：本人 Web App 的 Capture／Review／Plan 與 GitHub 保存路徑已通過本次真實 smoke test。其他帳號拒絕、全班授權政策、90 分鐘新手彩排與大資料庫規模測試仍屬獨立驗收項目。
