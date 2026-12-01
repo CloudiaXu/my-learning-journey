@@ -360,3 +360,15 @@ test("AI discussion is an explicit proposal; saved transcript keeps roles and ap
 });
 
 test('a conversation-only original is valid and readable without text or attachments',()=>{const f=fixture(),p={...payload(f,''),conversation:[{role:'user',text:'I want to understand this experience.'}]};const saved=f.c.saveNote(p);assert.equal(saved.ok,true);assert.equal(f.c.getNote(p.id).ok,true);assert.equal(saved.data.record.rawContent,'');assert.equal(saved.data.record.conversation[0].role,'user');});
+
+test("RPC key reordering preserves originals while actual changes remain rejected", () => {
+  const f = fixture(), {p, saved, asset} = savedImage(f);
+  const reordered = Object.fromEntries(Object.entries(asset).reverse());
+  const updated = f.c.saveNote({...p, expectedSha:saved.sha, requestId:"reordered", attachments:[reordered]});
+  assert.equal(updated.ok, true, JSON.stringify(updated));
+  const changed = f.c.saveNote({...p, expectedSha:updated.data.sha, requestId:"changed", attachments:[{...reordered,name:"different.png"}]});
+  assert.equal(changed.ok,false);
+  assert.equal(changed.error.code,"IMMUTABLE_RAW");
+  assert.equal(f.c.stableJson_([{url:"https://example.com",status:"not_fetched"}]), f.c.stableJson_([{status:"not_fetched",url:"https://example.com"}]));
+  assert.notEqual(f.c.stableJson_([1,2]), f.c.stableJson_([2,1]));
+});

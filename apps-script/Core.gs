@@ -184,16 +184,16 @@ function noteFromInput_(p, existing) {
   );
   if (
     existing &&
-    JSON.stringify(
+    stableJson_(
       conversation.slice(0, (existing.conversation || []).length),
-    ) !== JSON.stringify(existing.conversation || [])
+    ) !== stableJson_(existing.conversation || [])
   )
     fail_("IMMUTABLE_RAW", "已保存的對話不可改寫，只能追加。");
   if (
     existing &&
-    (JSON.stringify(existing.attachments || []) !==
-      JSON.stringify(attachments) ||
-      JSON.stringify(existing.links || []) !== JSON.stringify(links))
+    (stableJson_(existing.attachments || []) !==
+      stableJson_(attachments) ||
+      stableJson_(existing.links || []) !== stableJson_(links))
   )
     fail_("IMMUTABLE_RAW", "原始素材與連結不可覆寫，請另存新記事。");
   if (
@@ -447,4 +447,11 @@ function submissionDigest_(p) {
     Utilities.Charset.UTF_8,
   );
   return Utilities.base64EncodeWebSafe(bytes);
+}
+
+// RPC transports may reorder object keys; array order and every value remain significant.
+function stableJson_(value) {
+  if (Array.isArray(value)) return "[" + value.map(stableJson_).join(",") + "]";
+  if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(function (key) { return JSON.stringify(key) + ":" + stableJson_(value[key]); }).join(",") + "}";
+  return JSON.stringify(value);
 }
