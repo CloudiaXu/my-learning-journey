@@ -26,9 +26,8 @@ clasp 授權是管理 Apps Script 專案的權限，不等於 Gemini API Key，�
 | 名稱 | 設定 |
 | --- | --- |
 | OWNER_EMAIL | 擁有及部署這個專案的 Google email |
-| GITHUB_OWNER | 自己的 GitHub username，例如 your-github-name |
-| GITHUB_REPO | 自己的私人資料 repo，例如 my-learning-journey |
-| GITHUB_BRANCH | main |
+| REPO | 「GitHub 帳號/repo 名稱」，例如 your-github-name/my-learning-journey |
+| GITHUB_BRANCH | 選填，預設 main |
 | GITHUB_TOKEN | 限此 repo、Contents read/write 的 fine-grained PAT |
 | GEMINI_API_KEY | 自己在 Google AI Studio 建立的 Key |
 | GEMINI_MODEL | AI Studio 中目前可用、支援 generateContent 與 Structured Output 的完整模型 ID |
@@ -89,4 +88,4 @@ npx @google/clasp deploy --deploymentId YOUR_DEPLOYMENT_ID --description 'Update
 - 靜態預覽：`web/` 頁面沒有 `google.script.run`，會顯示未連線並停用保存；部署版才會連接服務。
 
 
-多模態部署多一份 Media.html，請重新 build 並 push 六個檔案。沒有新增 OAuth scopes，不需要新增 Drive 權限。Cloud smoke test 加入：空白文字＋一張自有照片可先保存、晚點整理、不產生個人判斷、原檔可下載且 SHA256 一致。詳見 multimodal-guide.md。
+build 只產生 Code.gs、Index.html 與 appsscript.json，請重新 build 並 push。沒有新增 OAuth scopes，不需要新增 Drive 權限。Cloud smoke test 加入：空白文字＋一張自有照片可先保存、晚點整理、不產生個人判斷、原檔可下載且 SHA256 一致。詳見 multimodal-guide.md。

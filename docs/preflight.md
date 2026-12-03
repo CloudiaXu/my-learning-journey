@@ -20,6 +20,6 @@ Apps Script 第一次執行需要 Google 授權；個人新專案可能顯示未
 
 ## 維護者選配
 
-需要 clasp 時安裝 Node 20 以上。一般學員可用預先生成的五個檔案，不必在現場安裝 Node／npm／clasp。部署工具與步驟詳見 deploy-clasp.md。
+需要 clasp 時安裝 Node 20 以上。一般學員只要複製預先生成的 Code.gs 與 Index.html 兩個檔案，不必在現場安裝 Node／npm／clasp。部署工具與步驟詳見 deploy-clasp.md。
 
 課前成功標準：能登入帳戶、了解資料目的地、選擇自己接受的授權路徑，並知道不能使用 Gemini 時如何繼續記事。

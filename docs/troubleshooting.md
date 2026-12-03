@@ -8,7 +8,7 @@
 | ACCESS／無法存取 | OWNER_EMAIL、登入者、部署者相同，MYSELF／USER_DEPLOYING | 先複製草稿，避免改成公開 |
 | GITHUB_ACCESS | Token owner、repo、Contents read/write、有效期限、組織審批 | 下載草稿備份（記事頁右上角說明圖示） |
 | PRIVATE_REPO | GitHub 可見性確為 private | 先修改可見性，不刪檢查 |
-| CONFIG | Script Properties 名稱拼字、owner／repo／branch | 直接保存不必等 Gemini |
+| CONFIG | 指令碼屬性名稱拼字；REPO 是否為「帳號/repo」 | 直接保存不必等 Gemini |
 | AI_CONFIG | Key、模型 ID、帳戶／地區可用性、Structured Output | DEMO_MODE=true 或直接保存 |
 | AI_QUOTA／RATE_LIMIT | 帳戶額度與速率；不要快速連按 | 直接保存或固定示範 |
 | AI_OUTPUT／AI_BLOCKED | 不完整、受阻擋或契約不符；不自動補 JSON | 原文保留，稍後重試 |
@@ -16,7 +16,7 @@
 | CONFLICT | 比對本地與遠端，保留雙方內容 | 複製修改後重新載入，不自動換 SHA |
 | SOURCE_CHANGED | 產生回顧後，來源筆記被修改 | 重新選來源及生成 |
 | CONTEXT_LIMIT | 最多 20 筆、40,000 序列化字元 | 減少選擇，不能靜默截斷 |
-| 樣式改了沒生效 | 是否重建 dist、push、更新相同 deployment | 回到已驗證的 Styles 版本 |
+| 樣式改了沒生效 | 是否重建 dist、push、更新相同 deployment | 貼回原本的 Index.html |
 | localhost 顯示未連線 | web 靜態頁沒有 google.script.run | 改開 Apps Script /exec；或用 prototype |
 
 課堂排錯順序：GitHub repo／Token → Properties → 部署與本人權限 → Gemini → UI。不要用分享登入狀態、公開 Web App、共用密鑰或移除驗證作為捷徑。

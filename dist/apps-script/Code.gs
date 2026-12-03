@@ -468,9 +468,12 @@ function replayRecord_(existing, p) {
 
 function config_() {
   var p = PropertiesService.getScriptProperties().getProperties();
+  var pair = String(p.REPO || "").trim().split("/");
+  if (p.REPO && pair.length !== 2)
+    fail_("CONFIG", "REPO 請填「GitHub 帳號/repo 名稱」，例如 my-name/my-learning-journey。");
   var c = {
-    owner: p.GITHUB_OWNER || "",
-    repo: p.GITHUB_REPO || "",
+    owner: p.GITHUB_OWNER || (p.REPO ? pair[0] : ""),
+    repo: p.GITHUB_REPO || (p.REPO ? pair[1] : ""),
     branch: p.GITHUB_BRANCH || "main",
     token: p.GITHUB_TOKEN || "",
     key: p.GEMINI_API_KEY || "",
@@ -480,9 +483,9 @@ function config_() {
     timeZone: p.TIME_ZONE || "Asia/Taipei",
   };
   if (c.owner && !/^[a-zA-Z0-9-]+$/.test(c.owner))
-    fail_("CONFIG", "GITHUB_OWNER 設定不正確。");
+    fail_("CONFIG", "REPO 的 GitHub 帳號設定不正確。");
   if (c.repo && !/^[a-zA-Z0-9_.-]+$/.test(c.repo))
-    fail_("CONFIG", "GITHUB_REPO 設定不正確。");
+    fail_("CONFIG", "REPO 的 repo 名稱設定不正確。");
   if (c.model && !/^[a-zA-Z0-9._-]+$/.test(c.model))
     fail_("CONFIG", "GEMINI_MODEL 請只填模型 ID。");
   return c;
@@ -508,7 +511,7 @@ function requireGitHub_(c) {
   if (!c.owner || !c.repo || !c.token)
     fail_(
       "CONFIG",
-      "請在 Script Properties 設定 GitHub owner、repo 與 token。",
+      "請在指令碼屬性設定 REPO（帳號/repo）與 GITHUB_TOKEN。",
     );
 }
 function rpc_(fn) {
@@ -530,8 +533,7 @@ function rpc_(fn) {
 function doGet() {
   try {
     assertOwner_();
-    return HtmlService.createTemplateFromFile("Index")
-      .evaluate()
+    return HtmlService.createHtmlOutputFromFile("Index")
       .setTitle("My Learning Journey")
       .addMetaTag("viewport", "width=device-width, initial-scale=1, viewport-fit=cover");
   } catch (e) {
@@ -539,11 +541,6 @@ function doGet() {
       "無法存取。請確認 OWNER_EMAIL、目前 Google 帳號及 Web App 僅限本人存取的部署設定。",
     );
   }
-}
-function include_(name) {
-  if (["Styles", "Client", "Media"].indexOf(name) < 0)
-    fail_("ACCESS", "不支援的頁面。");
-  return HtmlService.createHtmlOutputFromFile(name).getContent();
 }
 function getAppConfig() {
   return rpc_(function () {
@@ -553,14 +550,11 @@ function getAppConfig() {
       model: c.model,
       timeZone: c.timeZone,
       repository: c.owner + "/" + c.repo,
-      missing: [
-        "GITHUB_OWNER",
-        "GITHUB_REPO",
-        "GITHUB_TOKEN",
-        "OWNER_EMAIL",
-      ].filter(function (k) {
-        return !PropertiesService.getScriptProperties().getProperty(k);
-      }),
+      missing: (c.owner && c.repo ? [] : ["REPO"]).concat(
+        ["GITHUB_TOKEN", "OWNER_EMAIL"].filter(function (k) {
+          return !PropertiesService.getScriptProperties().getProperty(k);
+        }),
+      ),
       aiReady: c.demo || !!(c.key && c.model),
     };
   });

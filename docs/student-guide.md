@@ -8,9 +8,9 @@
 
 ## 必做二：部署 Apps Script
 
-使用自己的 Google 帳號建立獨立 Apps Script 專案。維護者可依 deploy-clasp.md 用 clasp；學員也可複製 dist/apps-script 的 Code、Index、Styles、Client、Media 與 manifest。
+使用自己的 Google 帳號建立獨立 Apps Script 專案。維護者可依 deploy-clasp.md 用 clasp；學員只要複製 dist/apps-script 的 Code.gs 與 Index.html 兩個檔案。
 
-到專案設定填入 OWNER_EMAIL、GitHub owner／repo／branch／Token、Gemini Key／Model；秘密只在 Script Properties。部署設定為自己執行、僅自己可用。第一次授權由本人在自己的瀏覽器處理。
+到專案設定的指令碼屬性填入 OWNER_EMAIL、REPO（帳號/repo）、GITHUB_TOKEN；Gemini Key／Model 可以之後再填；秘密只在 Script Properties。部署設定為自己執行、僅自己可用。第一次授權由本人在自己的瀏覽器處理。
 
 詳細步驟與錯誤碼見 [部署指南](deploy-clasp.md)。先點記事頁右上角的說明圖示（?），按「檢查服務連線」。若 Gemini 不可用，先進下一步直接保存，不要把整堂課耗在 API 問題。
 
@@ -28,7 +28,7 @@
 
 ## 必做五：把介面改成自己喜歡的樣子
 
-選 customization-prompts.md 的一個小範例，先只修改 web/style.css 的 Tokens。維護者 build 後更新部署；直接貼檔者修改 Styles HTML 並建立新部署版本。重新確認直接保存與草稿復原仍可用。
+選 customization-prompts.md 的一個小範例，請 AI 只改樣式：有 Node 的改 web/style.css 再 build；沒有 Node 的只改 Index.html 裡「樣式開始」到「樣式結束」那一段，貼回 Apps Script。重新確認直接保存與草稿復原仍可用。
 
 ## 選做
 

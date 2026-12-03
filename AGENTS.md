@@ -1,45 +1,32 @@
-# My Learning Journey agent guide
+# AGENTS.md
 
-Use Traditional Chinese for discussion and documentation; English for code identifiers and commits.
+這份是給 AI 工具看的。每次開新對話，先讀完這一頁再開始。
 
-## Architecture
+## 開工前
 
-- `apps-script/*.gs`: source-only backend modules. All external APIs run here.
-- `web/`: production UI source. Browser calls `google.script.run`; never embed credentials.
-- `schemas/*.json`: output contract source; build injects contracts into Code.gs.
-- `prompts/*.md`: prompt source, loaded from the user's private GitHub repo at runtime.
-- `dist/apps-script/`: generated deployable files. Run `npm run build`; do not edit generated output.
-- `prototype/`: original browser-only mock, separate from production UI; no real APIs.
+1. 先讀 `judgments/ai-rules.md`，裡面是我糾正過你、整理成規則的判斷。照著做。
+2. 規則跟我當下說的話衝突時，以我當下說的為準，並提醒我要不要更新規則。
 
-## Required boundaries
+## 這個 repo 是什麼
 
-Every RPC passes `assertOwner_`. Deploy as owner, access MYSELF. OWNER_EMAIL must match active and effective identity; missing identity fails closed. Internal helpers end in `_`. Do not expose a public doPost, token configuration RPC or arbitrary proxy.
+- 我的學習記事本：手機上的 Apps Script 網頁把記事存進這個私人 repo。
+- `notes/`、`reviews/`、`plans/`、`assets/` 是我的資料，由網頁產生。不要手動新增、改寫或刪除。
+- `judgments/ai-rules.md` 是我教給你的規則；`templates/note.md` 是整理筆記用的六個問題。
 
-Only Script Properties contain GITHUB_TOKEN and GEMINI_API_KEY. Do not log raw requests, responses, notes or credentials. Do not commit `.clasp.json`, `.clasprc.json`, env files or real personal notes as test data.
+## 改外觀
 
-Reject public GitHub repositories before reading or writing knowledge. Never replace original rawContent during an edit. AI output is a proposal; explicit confirmation is required to save. New suggestions are not the user's confirmed judgments. Each AI task has at most one suggestedQuestion. No AI calls during direct save.
+- 只改 `web/style.css`；改完跑 `npm run build`，把 `dist/apps-script/Index.html` 整份貼回 Apps Script。
+- 沒有 Node 時，可以只改 `dist/apps-script/Index.html` 裡「樣式開始」到「樣式結束」那一段。
+- 不要動 HTML 的 id、`web/client.js`、`web/media.js`、`apps-script/`；改壞了就貼回原本的 Index.html。
 
-Markdown front matter contains one-line canonical JSON (YAML 1.2 subset). The body is derived, not a second source. Record dates and IDs are program generated. New ID is timestamp + UUID, date determines monthly path. Do not maintain a sidecar JSON database.
+## 整理筆記
 
-Updates require the last read blob SHA. Replay with same requestId and same submissionDigest returns existing data; changed replay is a conflict. Keep the original immutable pending payload after uncertain network results. Never silently retry with latest SHA.
+- 照 `templates/note.md` 的六個問題整理；我沒說過的不要猜，留空問我。
+- 講者或投影片的說法，不要寫成我的判斷。
 
-Context is explicitly selected, at most 20 records and 40,000 serialized characters; reject, never truncate. Validate citations against selected IDs. Never fetch URLs found inside notes. Schema validation is runtime validation; Structured Output is not sufficient.
+## 不能做的事
 
-UI customization can change CSS tokens, layout and text, but preserve DOM IDs, RPC names/payloads, draft/pending recovery and text-only rendering. Never insert user or AI content using innerHTML. Review/Plan remain optional.
+- 不要把 token、API key、密碼寫進任何檔案或對話紀錄。
+- 不要把這個 repo 改成公開。
 
-## Verification
-
-Run `npm run check` (syntax, build, Node built-in tests). No npm dependencies are needed for application/test runtime. Tests fake Google services and verify conversion, ownership, replay, uncertain commits, SHA conflicts, AI failure/limits and citations. When changing contracts or service calls add regression cases. Verify UI in browser at desktop and mobile sizes, including errors and loading. Cloud OAuth, deployment access and real Gemini API behavior require a separate live smoke test; never report mock tests as live API verification.
-
-Use clasp for deployment. Keep credentials outside the repo. Check git diff and commit only task files. This repository is a public template: never commit real notes, plans, reviews, media assets, deployment URLs or other personal data here. Each user's data repository created from it must be private.
-
-
-## Multimodal v2
-
-Original media lives in private GitHub assets/{noteId}/{assetId}.ext, never inline Base64 in Markdown. 5 MiB/file, 10 MiB/note or AI request, 4 files. These are app budgets, not vendor guarantees. Preserve original bytes, hashes and stable references. Media upload retries are deterministic, never overwrite different bytes. Do not auto-delete unreferenced uploads or originals.
-
-Note v2 permits empty rawContent if media, URL or human conversation exists; v1 remains readable. Preserve existing immutable raw text, attachments and links. Conversation history is append-only; confirmed AI generations retain aiHistory. Blob drafts use IndexedDB; metadata only in localStorage. Never silently compress originals.
-
-External slide/image/unknown audio knowledge is not personal endorsement. Only explicit user text, self-origin audio, conversation or confirmed judgments can support personal judgments; validate photo-only output accordingly. Transcript asset IDs must reference real audio. URLs remain not_fetched; do not fetch arbitrary URLs or invent article content. Keep runtime media total bounded for Capture, Review, Plan and Discussion.
-
-Build includes Media.html in addition to prior five files. Backend module Media.gs manages staging, integrity, fetch and source-limited multimodal processing. discussion.md and discussion-output.schema.json are a separate task contract. No new Drive/microphone OAuth scopes. Microphone is a browser user action, capability-dependent; show audio-upload fallback without weakening privacy settings.
+開發這個 App 本身的規則在 `docs/dev/AGENTS.md`。

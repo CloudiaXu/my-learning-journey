@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 const root = fileURLToPath(new URL("../", import.meta.url)),
@@ -19,43 +19,35 @@ const code =
     .map((n) => read("apps-script/" + n + ".gs"))
     .join("\n");
 writeFileSync(path.join(out, "Code.gs"), code);
+const style = read("web/style.css"),
+  media = read("web/media.js"),
+  client = read("web/client.js");
+if (/<\/style/i.test(style)) throw Error("Styles contain a closing style tag");
+for (const [name, js] of [["Media", media], ["Client", client]])
+  if (/<\/script/i.test(js)) throw Error(name + " contains a closing script tag");
+const inline = (s) => s.replace(/\$/g, "$$$$");
 writeFileSync(
   path.join(out, "Index.html"),
   read("web/index.html")
     .replace(
       /<link\s+rel="stylesheet"\s+href="style\.css"\s*\/?>/,
-      "<?!= include_('Styles'); ?>",
+      inline(
+        "<style>\n/* ===== 樣式開始：改外觀只改這一段 ===== */\n" +
+          style +
+          "\n/* ===== 樣式結束 ===== */\n</style>",
+      ),
     )
-    .replace('<script src="media.js"></script>', "<?!= include_('Media'); ?>")
-    .replace(
-      '<script src="client.js"></script>',
-      "<?!= include_('Client'); ?>",
-    ),
+    .replace('<script src="media.js"></script>', inline("<script>\n" + media + "\n</script>"))
+    .replace('<script src="client.js"></script>', inline("<script>\n" + client + "\n</script>")),
 );
-writeFileSync(
-  path.join(out, "Styles.html"),
-  "<style>\n" + read("web/style.css") + "\n</style>",
-);
-writeFileSync(
-  path.join(out, "Media.html"),
-  "<script>\n" + read("web/media.js") + "\n</script>",
-);
-const client = read("web/client.js");
-if (/<\/script/i.test(client))
-  throw Error("Client contains a closing script tag");
-writeFileSync(
-  path.join(out, "Client.html"),
-  "<script>\n" + client + "\n</script>",
-);
+for (const stale of ["Styles.html", "Media.html", "Client.html"])
+  rmSync(path.join(out, stale), { force: true });
 writeFileSync(
   path.join(out, "appsscript.json"),
   read("apps-script/appsscript.json"),
 );
 console.log("Built " + readdirSync(out).join(", "));
 const html = readFileSync(path.join(out, "Index.html"), "utf8");
-if (
-  !html.includes("include_('Styles')") ||
-  !html.includes("include_('Client')")
-) {
-  throw new Error("Deploy HTML must inline both Styles and Client templates");
+if (/(?:src|href)="(?:client\.js|media\.js|style\.css)"/.test(html) || html.includes("<?")) {
+  throw new Error("Deploy HTML must inline styles and scripts without template tags");
 }

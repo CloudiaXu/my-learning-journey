@@ -37,7 +37,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 修改 `web/style.css` 的 CSS Variables 可換色彩、字體、間距與圓角。保留 `web/client.js` 與 DOM ID／RPC 契約。Prompt 在 `prompts/` 獨立管理；修改後隨 GitHub repo 保存，不需把文字散落到前端或重新 build 後端。
 
-`apps-script/` 是原始後端，`schemas/` 是契約來源；`npm run build` 產生 `dist/apps-script/` 的五個部署檔，勿直接修改 dist。應用程式與 Node 測試不需第三方套件，只有部署工具使用官方 @google/clasp。
+`apps-script/` 是原始後端，`schemas/` 是契約來源；`npm run build` 產生 `dist/apps-script/` 的兩個部署檔（Code.gs、Index.html，另有選用的 appsscript.json），勿直接修改 dist。應用程式與 Node 測試不需第三方套件，只有部署工具使用官方 @google/clasp。
 
 詳見 [資料格式](docs/data-format.md)、[設計提案及 90 分鐘流程](docs/dev/design-proposal.md)、[開發代理指引](AGENTS.md)。
 
