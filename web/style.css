@@ -1138,3 +1138,34 @@ button[aria-busy="true"] {
     margin-top: auto;
   }
 }
+
+/* Capture tools: icons first, labels for screen readers and hover */
+.icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.capture-tools > .icon-button,
+.more-tools > summary.icon-button {
+  min-width: 52px;
+}
+.more-tools-menu .icon-button {
+  justify-content: flex-start;
+}
+#record-audio .icon-stop,
+#record-audio[data-recording="true"] .icon-mic {
+  display: none;
+}
+#record-audio[data-recording="true"] .icon-stop {
+  display: block;
+}
+#record-audio[data-recording="true"] {
+  color: #a43443;
+  border-color: currentColor;
+}

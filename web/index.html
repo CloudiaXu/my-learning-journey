@@ -89,27 +89,15 @@
               maxlength="20000"
             ></textarea>
             <div class="capture-tools" role="group" aria-label="加入記事素材">
-              <button id="take-photo" type="button" class="secondary">
-                拍照
-              </button>
-              <button id="pick-images" type="button" class="secondary">
-                圖片／截圖
-              </button>
-              <button id="record-audio" type="button" class="secondary">
-                語音
-              </button>
+              <button id="take-photo" type="button" class="secondary icon-button" aria-label="拍照" title="拍照"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+              <button id="pick-images" type="button" class="secondary icon-button" aria-label="圖片／截圖" title="圖片／截圖"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8.5"/></svg></button>
+              <button id="record-audio" type="button" class="secondary icon-button" aria-label="語音" title="語音"><svg class="icon icon-mic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="icon icon-stop" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button>
               <details class="more-tools">
-                <summary class="secondary">⋯ 更多</summary>
+                <summary class="secondary icon-button" aria-label="更多" title="更多"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></summary>
                 <div class="more-tools-menu">
-                  <button id="pick-audio" type="button" class="secondary">
-                    音訊檔
-                  </button>
-                  <button id="chat-capture" type="button" class="secondary">
-                    與 AI 聊聊
-                  </button>
-                  <button id="add-link" type="button" class="secondary">
-                    連結
-                  </button>
+                  <button id="pick-audio" type="button" class="secondary icon-button" aria-label="音訊檔" title="音訊檔"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>音訊檔</span></button>
+                  <button id="chat-capture" type="button" class="secondary icon-button" aria-label="與 AI 聊聊" title="與 AI 聊聊"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>與 AI 聊聊</span></button>
+                  <button id="add-link" type="button" class="secondary icon-button" aria-label="連結" title="連結"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>連結</span></button>
                 </div>
               </details>
               <input

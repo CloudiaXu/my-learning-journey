@@ -1,5 +1,11 @@
 <script>
 "use strict";
+function setRecordButton_(recording) {
+  const button = document.getElementById("record-audio");
+  button.dataset.recording = recording ? "true" : "false";
+  button.setAttribute("aria-label", recording ? "停止錄音" : "語音");
+  button.title = recording ? "停止錄音" : "語音";
+}
 // IndexedDB holds original Blobs; localStorage contains metadata only.
 window.JourneyMedia = class JourneyMedia {
   constructor({ getDraft, persist, notify, onChange, isBusy }) {
@@ -276,7 +282,7 @@ window.JourneyMedia = class JourneyMedia {
         this.finalizing = true;
         clearInterval(this.timer);
         this.stream.getTracks().forEach((t) => t.stop());
-        document.getElementById("record-audio").textContent = "語音";
+        setRecordButton_(false);
         document.getElementById("recording-state").textContent = "";
         const blob = new Blob(chunks, { type: mime });
         await this.add(
@@ -300,7 +306,7 @@ window.JourneyMedia = class JourneyMedia {
       };
       this.recorder.start(1000);
       this.started = Date.now();
-      document.getElementById("record-audio").textContent = "停止錄音";
+      setRecordButton_(true);
       this.timer = setInterval(() => {
         const seconds = Math.floor((Date.now() - this.started) / 1000);
         document.getElementById("recording-state").textContent =
