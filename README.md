@@ -52,6 +52,8 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 ## Workshop 教材
 
+今天的重點整理在 [workshop 重點](docs/workshop-key-points.md)；記事本的知識庫第一筆是精簡版。
+
 建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。講師使用 [90 分鐘流程](docs/instructor-guide.md) 與 [助教排錯手冊](docs/troubleshooting.md)。
 
 必做：私人 repo、本人部署、只拍一張照片也能完成保存、之後再做 Gemini 圖文整理或明確標示的示範、基本 UI 客製化。語音／混合輸入、回顧與規劃為選做。回顧與規劃為選做，學員不需在 90 分鐘內完成個人成長系統。

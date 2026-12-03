@@ -50,3 +50,18 @@ test("teaching examples parse through production contracts and cite actual examp
     }
   }
 });
+
+test("template seed note parses and keeps speaker points out of personal judgments", () => {
+  const f = fixture();
+  const dir = new URL("../notes/", import.meta.url);
+  const files = fs.readdirSync(dir, { recursive: true }).filter((p) => String(p).endsWith(".md"));
+  assert.equal(files.length, 1);
+  const text = fs.readFileSync(new URL(String(files[0]), dir), "utf8");
+  const r = f.c.parseRecord_(text);
+  assert.equal(r.kind, "notes");
+  assert.equal("notes/" + String(files[0]), f.c.recordPath_("notes", r.id));
+  assert.ok(r.rawContent.includes("不是你的個人判斷"));
+  assert.deepEqual(r.content.judgments, []);
+  assert.deepEqual(r.content.actions, []);
+  assert.ok(r.content.externalKnowledge.length >= 5);
+});
