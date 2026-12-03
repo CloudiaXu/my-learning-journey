@@ -515,33 +515,32 @@ function renderLibrary() {
   filtered.forEach((item) => {
     const r = item.record,
       card = n("article", undefined, "note");
-    card.append(
+    const confirmed = r.processing?.state === "ai_confirmed";
+    const meta = n("div", undefined, "note-meta");
+    meta.append(
       n(
         "small",
         new Date(r.createdAt).toLocaleString("zh-TW", {
           timeZone: config?.timeZone || "Asia/Taipei",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
         }) +
-          " / " +
+          " · " +
           r.collection,
       ),
-      n("h2", r.title),
-      n("p", r.content.tags.join(" · "), "tags"),
+      n("span", confirmed ? "已整理" : "待整理", confirmed ? "status-chip done" : "status-chip"),
     );
-    const preview = n("div");
-    markdownPreview(
-      r.content.summary || r.rawContent || "原始素材已保存，尚未整理。",
-      preview,
-    );
-    card.append(preview);
-    card.append(
-      n(
-        "p",
-        r.processing?.state === "ai_confirmed"
-          ? "已確認整理"
-          : "原始記事已保存，可稍後整理",
-        "raw-state",
-      ),
-    );
+    card.append(meta, n("h2", r.title));
+    if (r.content.tags.length) card.append(n("p", r.content.tags.join(" · "), "tags"));
+    const body = r.content.summary || r.rawContent || "原始素材已保存，尚未整理。";
+    if (body.trim() !== String(r.title || "").trim()) {
+      const preview = n("div", undefined, "note-preview");
+      markdownPreview(body, preview);
+      card.append(preview);
+    }
     const assets = renderSavedMedia(r);
     card.append(assets);
     const links = n("div", undefined, "saved-links");
@@ -612,7 +611,9 @@ function renderLibrary() {
     const chatButton = n("button", "與 AI 聊這篇", "text-button");
     chatButton.disabled = !config?.aiReady;
     chatButton.onclick = () => openDiscussion(item);
-    card.append(editButton, organizeButton, chatButton, exportButton);
+    const actions = n("div", undefined, "note-actions");
+    actions.append(editButton, organizeButton, chatButton, exportButton);
+    card.append(actions);
     root.append(card);
   });
 }
@@ -1113,10 +1114,8 @@ route();
 (async () => {
   try {
     config = await rpc("getAppConfig");
-    $("connection").textContent =
-      config.mode === "demo"
-        ? "GitHub 私人儲存 · AI 示範模式"
-        : "Apps Script · GitHub 私人儲存";
+    $("connection").textContent = "AI 示範模式：整理結果是固定範例";
+    $("connection").hidden = config.mode !== "demo";
     if (config.missing.length) notify("缺少設定：" + config.missing.join(", "));
     if (!config.aiReady) notify("Gemini 尚未設定，仍可直接保存至 GitHub。");
     if (draft.pending) notify("發現上次尚未確認的保存，請重試同一份資料。");
@@ -1137,7 +1136,8 @@ route();
       error(e);
     }
   } catch (e) {
-    $("connection").textContent = "靜態預覽／服務未連線";
+    $("connection").textContent = "服務未連線，目前無法保存";
+    $("connection").hidden = false;
     error(e);
   }
 })();
