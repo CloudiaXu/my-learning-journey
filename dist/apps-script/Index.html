@@ -48,6 +48,23 @@
           ><span id="connection" class="demo-badge">正在連接私人記事本…</span>
         </header>
         <section id="capture" class="view">
+          <details class="capture-about">
+            <summary aria-label="隱私、素材上限與草稿備份" title="隱私、素材上限與草稿備份">?</summary>
+            <div class="capture-about-panel">
+            <div class="draft-tools">
+              <button id="download-draft" class="text-button">下載草稿備份</button>
+            </div>
+          <p class="media-notice">
+            每篇最多 4 份素材，每檔 5 MiB、合計 10
+            MiB。請遵守投影片著作權、活動拍攝規範及他人錄音／肖像隱私。
+          </p>
+          <p class="privacy">
+            原始素材保存於私人 GitHub，不自動壓縮或刪除。使用 AI
+            時才將所選內容傳給
+            Gemini。草稿保存在此裝置，請勿在共用裝置留下敏感內容。
+          </p>
+            </div>
+          </details>
           <div class="intro">
             <span class="date-label" id="today"></span>
             <h1>今天有什麼<br />值得留下來的？</h1>
@@ -164,21 +181,6 @@
               解除待確認狀態，另存新筆記
             </button>
           </div>
-          <details class="capture-about">
-            <summary>隱私、素材上限與草稿備份</summary>
-            <div class="draft-tools">
-              <button id="download-draft" class="text-button">下載草稿備份</button>
-            </div>
-          <p class="media-notice">
-            每篇最多 4 份素材，每檔 5 MiB、合計 10
-            MiB。請遵守投影片著作權、活動拍攝規範及他人錄音／肖像隱私。
-          </p>
-          <p class="privacy">
-            原始素材保存於私人 GitHub，不自動壓縮或刪除。使用 AI
-            時才將所選內容傳給
-            Gemini。草稿保存在此裝置，請勿在共用裝置留下敏感內容。
-          </p>
-          </details>
           <div class="lower-note">
             <span class="little-line"></span>
             <p>
