@@ -1092,3 +1092,49 @@ button[aria-busy="true"] {
     display: none;
   }
 }
+
+/* Phones: the capture view fits one screen; the paper scrolls inside */
+@media (max-width: 650px) {
+  body:has(#capture:not([hidden])) {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body:has(#capture:not([hidden])) > .shell {
+    flex: 1;
+    min-height: 0;
+  }
+  body:has(#capture:not([hidden])) main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  #capture:not([hidden]) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  #capture .paper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #capture .paper > * {
+    flex-shrink: 0;
+  }
+  #capture #raw {
+    flex: 1 0 120px;
+    resize: none;
+  }
+  #capture .paper-actions,
+  body:has(:is(textarea, input):focus) #capture .paper-actions {
+    bottom: 0;
+    margin-top: auto;
+  }
+}
