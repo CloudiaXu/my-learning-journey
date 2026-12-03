@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Google 無法登入或授權 | 本人帳號、管理員政策、是否接受權限；由本人處理 | prototype 本機保存與匯出 |
 | ACCESS／無法存取 | OWNER_EMAIL、登入者、部署者相同，MYSELF／USER_DEPLOYING | 先複製草稿，避免改成公開 |
-| GITHUB_ACCESS | Token owner、repo、Contents read/write、有效期限、組織審批 | 下載草稿備份 |
+| GITHUB_ACCESS | Token owner、repo、Contents read/write、有效期限、組織審批 | 下載草稿備份（記事頁右上角說明圖示） |
 | PRIVATE_REPO | GitHub 可見性確為 private | 先修改可見性，不刪檢查 |
 | CONFIG | Script Properties 名稱拼字、owner／repo／branch | 直接保存不必等 Gemini |
 | AI_CONFIG | Key、模型 ID、帳戶／地區可用性、Structured Output | DEMO_MODE=true 或直接保存 |

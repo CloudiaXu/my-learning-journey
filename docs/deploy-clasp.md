@@ -36,7 +36,7 @@ clasp 授權是管理 Apps Script 專案的權限，不等於 Gemini API Key，�
 | GEMINI_IMAGE_MODEL / GEMINI_AUDIO_MODEL / GEMINI_MULTIMODAL_MODEL | 選填：依媒體覆寫模型，未設定則沿用 GEMINI_MODEL |
 | DEMO_MODE | false；API 無法使用時可設 true，所有結果明確標示模擬 |
 
-不寫死模型預設值。用目前帳戶可見模型，並檢查模型生命週期。程式的「檢查服務連線」能檢查 repo 私人狀態及模型支援 generateContent；**真正的 Structured Output 相容性仍要點一次整理實測**。
+不寫死模型預設值。用目前帳戶可見模型，並檢查模型生命週期。記事頁右上角說明圖示（?）裡的「檢查服務連線」能檢查 repo 私人狀態及模型支援 generateContent；**真正的 Structured Output 相容性仍要點一次整理實測**。
 
 GitHub repo 必須已有 main branch，且含本專案 `prompts/` 四份檔案；AI 整理會讀取並紀錄其 blob SHA。直接保存不需要 Prompt 或 Gemini Key。資料 repo 可與 Starter Kit 同一個，未來也可複製 prompts 後換成另一個私人 repo。
 
@@ -65,7 +65,7 @@ npx @google/clasp deploy --deploymentId YOUR_DEPLOYMENT_ID --description 'Update
 
 使用合成筆記，不傳送公司機密：
 
-1. Web App 打開後點「檢查服務連線」，確認 repo 為私人。
+1. Web App 打開後點記事頁右上角的說明圖示（?），再按「檢查服務連線」，確認 repo 為私人。
 2. 暫不設定 Gemini Key，輸入一句話「直接保存」，到 GitHub `notes/YYYY/MM/` 確認原文。
 3. 設定 Key／Model，點「AI 幫我整理」，確認提案尚未寫入 notes；修改後按「保存這個版本」。
 4. 刷新頁面到 Library 找回內容；原文與 AI 建議分開。
