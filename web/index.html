@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>My Learning Journey · 留下值得的事</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -188,11 +188,16 @@
                 id="search"
                 type="search"
                 placeholder="搜尋原文、重點或記事本" /></label
-            ><label>從<input id="from" type="date" /></label
-            ><label>到<input id="to" type="date" /></label>
+            ><details class="more-filters">
+              <summary>更多篩選：日期與 Tag</summary>
+              <div class="more-filters-body">
+                <label>從<input id="from" type="date" /></label
+                ><label>到<input id="to" type="date" /></label
+                ><label>Tag<input id="tag" placeholder="輸入 Tag 篩選" /></label>
+              </div>
+            </details>
           </div>
           <p id="library-status" role="status"></p>
-          <label>Tag<input id="tag" placeholder="輸入 Tag 篩選" /></label>
           <div id="notes"></div>
           <button id="more" class="secondary" hidden>載入更多筆記</button
           ><button id="refresh" class="secondary">重新載入</button>

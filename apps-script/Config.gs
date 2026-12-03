@@ -65,7 +65,7 @@ function doGet() {
     return HtmlService.createTemplateFromFile("Index")
       .evaluate()
       .setTitle("My Learning Journey")
-      .addMetaTag("viewport", "width=device-width, initial-scale=1");
+      .addMetaTag("viewport", "width=device-width, initial-scale=1, viewport-fit=cover");
   } catch (e) {
     return HtmlService.createHtmlOutput(
       "無法存取。請確認 OWNER_EMAIL、目前 Google 帳號及 Web App 僅限本人存取的部署設定。",
