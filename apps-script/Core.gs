@@ -424,7 +424,7 @@ function parseRecord_(markdown) {
   }
   return r;
 }
-function submissionDigest_(p) {
+function submissionDigest_(p, legacy) {
   var clean = {
     id: p.id,
     requestId: p.requestId,
@@ -443,10 +443,10 @@ function submissionDigest_(p) {
   };
   var bytes = Utilities.computeDigest(
     Utilities.DigestAlgorithm.SHA_256,
-    JSON.stringify(clean),
+    legacy ? JSON.stringify(clean) : stableJson_(clean),
     Utilities.Charset.UTF_8,
   );
-  return Utilities.base64EncodeWebSafe(bytes);
+  return (legacy ? "" : "v2:") + Utilities.base64EncodeWebSafe(bytes);
 }
 
 // RPC transports may reorder object keys; array order and every value remain significant.
@@ -454,4 +454,11 @@ function stableJson_(value) {
   if (Array.isArray(value)) return "[" + value.map(stableJson_).join(",") + "]";
   if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(function (key) { return JSON.stringify(key) + ":" + stableJson_(value[key]); }).join(",") + "}";
   return JSON.stringify(value);
+}
+
+function replayRecord_(existing, p) {
+  if (!existing || existing.record.requestId !== p.requestId) return null;
+  var expected = existing.record.submissionDigest;
+  if (expected === submissionDigest_(p, expected.indexOf("v2:") !== 0)) return existing;
+  fail_("CONFLICT", "相同送出識別碼的內容已改變，請重新載入或另存新筆記。");
 }

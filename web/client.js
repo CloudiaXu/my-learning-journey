@@ -202,8 +202,8 @@ function updateCapture() {
   draft.collection = $("collection").value;
   $("collection-label").textContent = draft.collection || "未分類";
   $("count").textContent = draft.raw.length + " 字";
-  $("save").disabled = busy || !config || !hasCapture();
-  $("organize").disabled = busy || !config?.aiReady || !hasCapture();
+  $("save").disabled = busy || media?.adding || media?.finalizing || !config || !hasCapture();
+  $("organize").disabled = busy || media?.adding || media?.finalizing || !config?.aiReady || !hasCapture();
   $("save-as-new").hidden = !draft.pending;
   $("save-as-new").disabled = busy;
   $("save").textContent = draft.pending
@@ -323,8 +323,8 @@ $("discard").onclick = () => {
   updateCapture();
 };
 async function saveCapture(andOrganize = false) {
-  if (busy || media.recorder?.state === "recording") {
-    notify("請先停止錄音，讓原始音訊完整保存。");
+  if (busy || media.adding || media.finalizing || media.recorder?.state === "recording") {
+    notify("請等素材草稿完成；錄音中請先停止，讓原始音訊完整保存。");
     return;
   }
   busy = true;
@@ -705,6 +705,7 @@ function openEditor(item, restored = false, proposal = null, ai = null) {
   summary.value = content.summary;
   summary.maxLength = 6000;
   root.prepend(label, summary);
+  root.querySelectorAll("input,textarea").forEach(el => el.disabled = !!(restored && draft.edit.pending));
   $("note-editor").hidden = false;
   $("edit-status").textContent = "";
   $("note-editor").scrollIntoView({ block: "start" });
@@ -716,6 +717,7 @@ function openEditor(item, restored = false, proposal = null, ai = null) {
 $("edit-save").onclick = async () => {
   if (!edit) return;
   $("edit-save").disabled = true;
+  $("edit-fields").querySelectorAll("input,textarea").forEach(el => el.disabled = true);
   try {
     if (!editPending) {
       editPending = {
@@ -746,10 +748,16 @@ $("edit-save").onclick = async () => {
     renderLibrary();
     notify("修改已保存至 GitHub。");
   } catch (e) {
+    if (["VALIDATION", "AI_OUTPUT", "HISTORY_LIMIT", "IMMUTABLE_RAW"].includes(e.code)) {
+      editPending = null;
+      draft.edit.pending = null;
+      persist();
+    }
     $("edit-status").textContent = e.message;
     error(e);
   } finally {
     $("edit-save").disabled = false;
+    $("edit-fields").querySelectorAll("input,textarea").forEach(el => el.disabled = !!editPending);
   }
 };
 $("edit-cancel").onclick = () => {
@@ -855,6 +863,10 @@ function reportText(task, p) {
     .join("\n\n");
 }
 async function generate(task, restored = false) {
+  if (!restored && draft.reports[task]?.pending) {
+    notify("請先重試確認這份提案的保存結果，再重新產生。");
+    return;
+  }
   if (
     !restored &&
     draft.reports[task] &&
@@ -955,6 +967,7 @@ async function generate(task, restored = false) {
     title.oninput = remember;
     body.oninput = remember;
     save.onclick = async () => {
+      button.disabled = true;
       save.disabled = true;
       title.disabled = true;
       body.disabled = true;
@@ -998,6 +1011,15 @@ async function generate(task, restored = false) {
         status.textContent = e.message;
         error(e);
         save.disabled = false;
+        if (["VALIDATION", "AI_OUTPUT", "SOURCE_CHANGED"].includes(e.code)) {
+          pending = null;
+          draft.reports[task].pending = null;
+          title.disabled = false;
+          body.disabled = false;
+          persist();
+        }
+      } finally {
+        button.disabled = false;
       }
     };
     root.scrollIntoView({ block: "start" });
@@ -1188,7 +1210,7 @@ function renderDiscussion() {
 }
 $("discussion-question").oninput = () => {
   if (draft.chat) {
-    draft.chat.query = question;
+    draft.chat.query = $("discussion-question").value;
     draft.chat.result = null;
     draft.chat.saved = false;
     renderDiscussion();

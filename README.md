@@ -70,3 +70,5 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 當下只需要記事，有空再回顧，需要時才規劃。[操作指南](docs/multimodal-guide.md)／[架構與 GitHub、Drive 取捨](docs/multimodal-design.md)。原始檔預設存在私人 GitHub，不新增 Drive 授權；每篇最多 4 檔、每檔 5 MiB、合計 10 MiB。原圖不自動壓縮，不把 Base64 放進 Markdown。大型／長期大量媒體需另評估 Drive adapter。
 
 Gemini 模型可用 GEMINI_IMAGE_MODEL、GEMINI_AUDIO_MODEL、GEMINI_MULTIMODAL_MODEL 分別覆寫；未設則沿用 GEMINI_MODEL。只有保存了 URL、未取得網頁內容時，不會摘要文章。
+
+- [開發流程檢查、修正與尚待驗證範圍](docs/development-audit.md)

@@ -4,8 +4,10 @@ function saveNote(p) {
       var c = config_();
       ensurePrivate_(c);
       if (!object_(p)) fail_("VALIDATION", "筆記資料不正確。");
-      var old = existingRecord_(c, "notes", p.id),
-        record = noteFromInput_(p, old && old.record);
+      var old = existingRecord_(c, "notes", p.id);
+      var replay = replayRecord_(old, p);
+      if (replay) return replay;
+      var record = noteFromInput_(p, old && old.record);
       if (record.attachments.length) verifyAssetsExist_(c, record.attachments);
       return writeRecord_(c, record, p, old);
     });
@@ -145,6 +147,9 @@ function saveReport_(kind, p) {
   text_(p.intent, 3000, "方向", false);
   var c = config_();
   ensurePrivate_(c);
+  var old = existingRecord_(c, kind, p.id);
+  var replay = replayRecord_(old, p);
+  if (replay) return replay;
   if (!Array.isArray(p.sources) || p.sources.length > 20)
     fail_("VALIDATION", "來源數量不正確。");
   p.sources.forEach(function (s) {
@@ -178,7 +183,6 @@ function saveReport_(kind, p) {
     !isFinite(Date.parse(p.generated.generatedAt))
   )
     fail_("VALIDATION", "生成資訊不正確。");
-  var old = existingRecord_(c, kind, p.id);
   var record = {
     schemaVersion: 1,
     kind: kind,

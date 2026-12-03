@@ -73,6 +73,9 @@ window.JourneyMedia = class JourneyMedia {
       this.notify("請等目前保存完成，再加入素材。");
       return;
     }
+    if (this.adding) return;
+    this.adding = true;
+    this.onChange();
     try {
       const d = this.getDraft();
       d.media = d.media || [];
@@ -114,6 +117,9 @@ window.JourneyMedia = class JourneyMedia {
     } catch (e) {
       this.notify(e.message);
       await this.render();
+      this.onChange();
+    } finally {
+      this.adding = false;
       this.onChange();
     }
   }
@@ -236,6 +242,7 @@ window.JourneyMedia = class JourneyMedia {
   }
   async toggleRecording() {
     if (this.recorder?.state === "recording") {
+      this.finalizing = true;
       this.recorder.stop();
       return;
     }
@@ -265,6 +272,7 @@ window.JourneyMedia = class JourneyMedia {
         }
       };
       this.recorder.onstop = async () => {
+        this.finalizing = true;
         clearInterval(this.timer);
         this.stream.getTracks().forEach((t) => t.stop());
         document.getElementById("record-audio").textContent = "語音";
@@ -286,6 +294,8 @@ window.JourneyMedia = class JourneyMedia {
           "self",
         );
         this.recorder = null;
+        this.finalizing = false;
+        this.onChange();
       };
       this.recorder.start(1000);
       this.started = Date.now();

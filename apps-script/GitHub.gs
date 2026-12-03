@@ -96,10 +96,8 @@ function loadRecord_(c, kind, id) {
 function writeRecord_(c, record, p, existing) {
   var path = recordPath_(record.kind, record.id),
     digest = submissionDigest_(p);
-  if (existing && existing.record.requestId === p.requestId) {
-    if (existing.record.submissionDigest === digest) return existing;
-    fail_("CONFLICT", "相同送出識別碼的內容已改變，請重新載入或另存新筆記。");
-  }
+  var replay = replayRecord_(existing, p);
+  if (replay) return replay;
   if (existing && existing.sha !== p.expectedSha)
     fail_("CONFLICT", "這筆資料已被修改。請保留本地文字並重新載入比較。");
   if (!existing && p.expectedSha)

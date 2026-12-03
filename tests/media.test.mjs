@@ -372,3 +372,20 @@ test("RPC key reordering preserves originals while actual changes remain rejecte
   assert.equal(f.c.stableJson_([{url:"https://example.com",status:"not_fetched"}]), f.c.stableJson_([{status:"not_fetched",url:"https://example.com"}]));
   assert.notEqual(f.c.stableJson_([1,2]), f.c.stableJson_([2,1]));
 });
+
+test("same AI save recovers at history limit and after transport key reordering",()=>{
+ const f=fixture(), {p,saved}=savedImage(f);
+ const proposal=f.c.emptyContent_(), ai={proposal,model:"test",generatedAt:new Date().toISOString(),promptVersion:"v1",demo:false};
+ let prior=saved, last;
+ for(let i=0;i<11;i++){last={...p,requestId:"history-"+i,expectedSha:prior.sha,content:proposal,ai};const r=f.c.saveNote(last);assert.equal(r.ok,true,JSON.stringify(r));prior=r.data;}
+ const writes=f.writes();
+ const reverse=v=>Array.isArray(v)?v.map(reverse):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).reverse().map(([k,x])=>[k,reverse(x)])):v;
+ const replay=f.c.saveNote(reverse(last));assert.equal(replay.ok,true,JSON.stringify(replay));assert.equal(f.writes(),writes);
+ assert.equal(f.c.saveNote({...last,requestId:"another",expectedSha:prior.sha}).error.code,"HISTORY_LIMIT");
+});
+test("legacy request digests still accept exact recovery payloads",()=>{
+ const f=fixture(), p=payload(f), saved=f.c.saveNote(p).data;
+ saved.record.submissionDigest=f.c.submissionDigest_(p,true);
+ assert.equal(f.c.replayRecord_(saved,p).sha,saved.sha);
+ assert.throws(()=>f.c.replayRecord_(saved,{...p,rawContent:"different"}));
+});

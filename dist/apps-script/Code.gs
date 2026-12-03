@@ -427,7 +427,7 @@ function parseRecord_(markdown) {
   }
   return r;
 }
-function submissionDigest_(p) {
+function submissionDigest_(p, legacy) {
   var clean = {
     id: p.id,
     requestId: p.requestId,
@@ -446,10 +446,10 @@ function submissionDigest_(p) {
   };
   var bytes = Utilities.computeDigest(
     Utilities.DigestAlgorithm.SHA_256,
-    JSON.stringify(clean),
+    legacy ? JSON.stringify(clean) : stableJson_(clean),
     Utilities.Charset.UTF_8,
   );
-  return Utilities.base64EncodeWebSafe(bytes);
+  return (legacy ? "" : "v2:") + Utilities.base64EncodeWebSafe(bytes);
 }
 
 // RPC transports may reorder object keys; array order and every value remain significant.
@@ -457,6 +457,13 @@ function stableJson_(value) {
   if (Array.isArray(value)) return "[" + value.map(stableJson_).join(",") + "]";
   if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(function (key) { return JSON.stringify(key) + ":" + stableJson_(value[key]); }).join(",") + "}";
   return JSON.stringify(value);
+}
+
+function replayRecord_(existing, p) {
+  if (!existing || existing.record.requestId !== p.requestId) return null;
+  var expected = existing.record.submissionDigest;
+  if (expected === submissionDigest_(p, expected.indexOf("v2:") !== 0)) return existing;
+  fail_("CONFLICT", "相同送出識別碼的內容已改變，請重新載入或另存新筆記。");
 }
 
 function config_() {
@@ -678,10 +685,8 @@ function loadRecord_(c, kind, id) {
 function writeRecord_(c, record, p, existing) {
   var path = recordPath_(record.kind, record.id),
     digest = submissionDigest_(p);
-  if (existing && existing.record.requestId === p.requestId) {
-    if (existing.record.submissionDigest === digest) return existing;
-    fail_("CONFLICT", "相同送出識別碼的內容已改變，請重新載入或另存新筆記。");
-  }
+  var replay = replayRecord_(existing, p);
+  if (replay) return replay;
   if (existing && existing.sha !== p.expectedSha)
     fail_("CONFLICT", "這筆資料已被修改。請保留本地文字並重新載入比較。");
   if (!existing && p.expectedSha)
@@ -1429,8 +1434,10 @@ function saveNote(p) {
       var c = config_();
       ensurePrivate_(c);
       if (!object_(p)) fail_("VALIDATION", "筆記資料不正確。");
-      var old = existingRecord_(c, "notes", p.id),
-        record = noteFromInput_(p, old && old.record);
+      var old = existingRecord_(c, "notes", p.id);
+      var replay = replayRecord_(old, p);
+      if (replay) return replay;
+      var record = noteFromInput_(p, old && old.record);
       if (record.attachments.length) verifyAssetsExist_(c, record.attachments);
       return writeRecord_(c, record, p, old);
     });
@@ -1570,6 +1577,9 @@ function saveReport_(kind, p) {
   text_(p.intent, 3000, "方向", false);
   var c = config_();
   ensurePrivate_(c);
+  var old = existingRecord_(c, kind, p.id);
+  var replay = replayRecord_(old, p);
+  if (replay) return replay;
   if (!Array.isArray(p.sources) || p.sources.length > 20)
     fail_("VALIDATION", "來源數量不正確。");
   p.sources.forEach(function (s) {
@@ -1603,7 +1613,6 @@ function saveReport_(kind, p) {
     !isFinite(Date.parse(p.generated.generatedAt))
   )
     fail_("VALIDATION", "生成資訊不正確。");
-  var old = existingRecord_(c, kind, p.id);
   var record = {
     schemaVersion: 1,
     kind: kind,

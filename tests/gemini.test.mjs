@@ -133,6 +133,7 @@ test("source-grounded report generates and saves, and source changes prevent sta
     content: { ...p.content, summary: "edited" },
   };
   assert.equal(f.c.saveNote(edit).ok, true);
+  assert.equal(f.c.saveReview(save).ok, true, "completed report retry survives later source changes");
   assert.equal(
     f.c.saveReview({ ...save, id: f.c.newId_(), requestId: "new" }).error.code,
     "SOURCE_CHANGED",
