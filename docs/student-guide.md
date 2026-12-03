@@ -4,7 +4,7 @@
 
 ## 必做一：建立自己的 Repository
 
-從主辦方提供的 Template 建立 private repo。確認 owner 是自己、可見性是 Private；此個人開發庫目前維持 private，尚未公開成全班可使用的 Template。不要 fork 或上傳整份個人工作日誌。
+在本專案 GitHub 頁面按「Use this template」建立自己的 repo。確認 owner 是自己、可見性是 Private；不要用 fork（fork 公開 repo 會是公開的），也不要上傳整份個人工作日誌。
 
 ## 必做二：部署 Apps Script
 

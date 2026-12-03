@@ -5,7 +5,7 @@
 ## 必做
 
 1. 確認 Google 與 GitHub 可登入，完成兩步驟驗證備用方式。請用自己的瀏覽器登入，不交付密碼、驗證碼或瀏覽器登入資料。
-2. 主辦方提供 Template 後建立自己的私人 Repository；若目前只有私人 Starter Kit，需先由主辦方授權存取，不能把無權存取的 Template 當成已可公開使用。
+2. 在本專案 GitHub 頁面按「Use this template」建立自己的 Repository，可見性選 Private。
 3. 建立限定此 repo 的 fine-grained Token，Contents 為 Read and write、Metadata 維持 Read-only，記下有效期限。只填入自己的 Script Properties。
 4. 在 Google AI Studio 建立自己的 API Key，確認模型 ID 與帳戶額度。不為了課程臨時開啟不理解的付費服務；無法使用時可走 Demo Mode。
 5. 準備一張自己有權使用的照片或截圖（每檔 5 MiB 以下），可用 examples/media 的自製投影片；用合成內容預先測試，避免帶入公司機密、他人個資或尚未適合交給雲端模型的筆記。

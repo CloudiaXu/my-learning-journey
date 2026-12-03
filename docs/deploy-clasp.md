@@ -26,7 +26,7 @@ clasp 授權是管理 Apps Script 專案的權限，不等於 Gemini API Key，�
 | 名稱 | 設定 |
 | --- | --- |
 | OWNER_EMAIL | 擁有及部署這個專案的 Google email |
-| GITHUB_OWNER | 自己的 GitHub username，例如 CloudiaXu |
+| GITHUB_OWNER | 自己的 GitHub username，例如 your-github-name |
 | GITHUB_REPO | 自己的私人資料 repo，例如 my-learning-journey |
 | GITHUB_BRANCH | main |
 | GITHUB_TOKEN | 限此 repo、Contents read/write 的 fine-grained PAT |

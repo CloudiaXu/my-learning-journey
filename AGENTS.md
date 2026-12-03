@@ -31,7 +31,7 @@ UI customization can change CSS tokens, layout and text, but preserve DOM IDs, R
 
 Run `npm run check` (syntax, build, Node built-in tests). No npm dependencies are needed for application/test runtime. Tests fake Google services and verify conversion, ownership, replay, uncertain commits, SHA conflicts, AI failure/limits and citations. When changing contracts or service calls add regression cases. Verify UI in browser at desktop and mobile sizes, including errors and loading. Cloud OAuth, deployment access and real Gemini API behavior require a separate live smoke test; never report mock tests as live API verification.
 
-Use clasp for deployment. Keep credentials outside the repo. Check git diff and commit only task files. Push to CloudiaXu/my-learning-journey; do not include Worklog history. This repository is private and should remain so unless the user explicitly changes that preference.
+Use clasp for deployment. Keep credentials outside the repo. Check git diff and commit only task files. This repository is a public template: never commit real notes, plans, reviews, media assets, deployment URLs or other personal data here. Each user's data repository created from it must be private.
 
 
 ## Multimodal v2

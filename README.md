@@ -62,7 +62,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 - [自由記事與反思提示](templates/note.md)
 - [活動後繼續使用](docs/after-devfest.md)
 
-這個 Repository 依擁有者要求維持 private，尚未開放成全班可取用的公開 Template；班級存取與正式發布需另行安排。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/backend-verification.md)。
+這個 Repository 是公開的 GitHub Template：按「Use this template」建立自己的 repo，可見性一定選 Private。範本本身不含任何人的記事資料。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/backend-verification.md)。
 
 
 ## 多模態 Capture
