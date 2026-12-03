@@ -77,15 +77,20 @@
               <button id="record-audio" type="button" class="secondary">
                 語音
               </button>
-              <button id="pick-audio" type="button" class="secondary">
-                音訊檔
-              </button>
-              <button id="chat-capture" type="button" class="secondary">
-                與 AI 聊聊
-              </button>
-              <button id="add-link" type="button" class="secondary">
-                連結
-              </button>
+              <details class="more-tools">
+                <summary class="secondary">⋯ 更多</summary>
+                <div class="more-tools-menu">
+                  <button id="pick-audio" type="button" class="secondary">
+                    音訊檔
+                  </button>
+                  <button id="chat-capture" type="button" class="secondary">
+                    與 AI 聊聊
+                  </button>
+                  <button id="add-link" type="button" class="secondary">
+                    連結
+                  </button>
+                </div>
+              </details>
               <input
                 id="camera-file"
                 type="file"
@@ -155,11 +160,15 @@
             </div>
           </div>
           <div class="draft-tools">
-            <button id="download-draft" class="text-button">下載草稿備份</button
-            ><button id="save-as-new" class="text-button" hidden>
+            <button id="save-as-new" class="text-button" hidden>
               解除待確認狀態，另存新筆記
             </button>
           </div>
+          <details class="capture-about">
+            <summary>隱私、素材上限與草稿備份</summary>
+            <div class="draft-tools">
+              <button id="download-draft" class="text-button">下載草稿備份</button>
+            </div>
           <p class="media-notice">
             每篇最多 4 份素材，每檔 5 MiB、合計 10
             MiB。請遵守投影片著作權、活動拍攝規範及他人錄音／肖像隱私。
@@ -169,6 +178,7 @@
             時才將所選內容傳給
             Gemini。草稿保存在此裝置，請勿在共用裝置留下敏感內容。
           </p>
+          </details>
           <div class="lower-note">
             <span class="little-line"></span>
             <p>

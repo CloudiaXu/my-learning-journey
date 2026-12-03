@@ -202,8 +202,8 @@ function updateCapture() {
   draft.collection = $("collection").value;
   $("collection-label").textContent = draft.collection || "未分類";
   $("count").textContent = draft.raw.length + " 字";
-  $("save").disabled = busy || media?.adding || media?.finalizing || !config || !hasCapture();
-  $("organize").disabled = busy || media?.adding || media?.finalizing || !config?.aiReady || !hasCapture();
+  $("save").disabled = busy || media?.adding || media?.finalizing || !config;
+  $("organize").disabled = busy || media?.adding || media?.finalizing || !config?.aiReady;
   $("save-as-new").hidden = !draft.pending;
   $("save-as-new").disabled = busy;
   $("save").textContent = draft.pending
@@ -315,6 +315,9 @@ $("proposal").addEventListener("input", () => {
   }
 });
 $("organize").onclick = () => saveCapture(true);
+document.querySelector(".more-tools").addEventListener("click", (event) => {
+  if (event.target.closest("button")) event.currentTarget.open = false;
+});
 $("discard").onclick = () => {
   draft.ai = null;
   draft.content = null;
@@ -323,6 +326,11 @@ $("discard").onclick = () => {
   updateCapture();
 };
 async function saveCapture(andOrganize = false) {
+  if (!draft.pending && !hasCapture()) {
+    notify("先寫一句話、拍一張照片或放一個連結，就能留下這一刻。");
+    $("raw").focus();
+    return;
+  }
   if (busy || media.adding || media.finalizing || media.recorder?.state === "recording") {
     notify("請等素材草稿完成；錄音中請先停止，讓原始音訊完整保存。");
     return;
