@@ -31,10 +31,10 @@
         >
         <nav aria-label="主要導航">
           <a href="#capture" class="active"
-            ><span>✎</span>記事 <small>Capture</small></a
-          ><a href="#library"><span>▤</span>知識庫 <small>Library</small></a
-          ><a href="#review"><span>◷</span>回顧 <small>Review</small></a
-          ><a href="#plan"><span>↗</span>未來規劃 <small>Plan</small></a>
+            ><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>記事 <small>Capture</small></a
+          ><a href="#library"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></svg></span>知識庫 <small>Library</small></a
+          ><a href="#review"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M12 8v4.5l3 2"/></svg></span>回顧 <small>Review</small></a
+          ><a href="#plan"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span>未來規劃 <small>Plan</small></a>
         </nav>
         <div class="sidebar-bottom">
           <p>記事、記判斷、改流程。</p>
@@ -49,7 +49,7 @@
         </header>
         <section id="capture" class="view">
           <details class="capture-about">
-            <summary aria-label="隱私、素材上限與草稿備份" title="隱私、素材上限與草稿備份">?</summary>
+            <summary aria-label="隱私、素材上限與草稿備份" title="隱私、素材上限與草稿備份"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".4" fill="currentColor"/></svg></summary>
             <div class="capture-about-panel">
             <div class="draft-tools">
               <button id="download-draft" class="text-button">下載草稿備份</button>
@@ -83,6 +83,18 @@
               <label for="raw">留給未來的自己</label
               ><span id="draft-state" role="status">隨時可以開始</span>
             </div>
+            <details class="options">
+              <summary>
+                收進哪個記事本？
+                <span id="collection-label">DevFest Taipei 2026</span>
+              </summary>
+              <label for="collection">記事本名稱</label
+              ><input
+                id="collection"
+                value="DevFest Taipei 2026"
+                maxlength="100"
+              />
+            </details>
             <textarea
               id="raw"
               placeholder="想補充什麼就寫，也可以只放照片或錄音。"
@@ -96,7 +108,6 @@
                 <summary class="secondary icon-button" aria-label="更多" title="更多"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></summary>
                 <div class="more-tools-menu">
                   <button id="pick-audio" type="button" class="secondary icon-button" aria-label="音訊檔" title="音訊檔"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>音訊檔</span></button>
-                  <button id="chat-capture" type="button" class="secondary icon-button" aria-label="與 AI 聊聊" title="與 AI 聊聊"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>與 AI 聊聊</span></button>
                   <button id="add-link" type="button" class="secondary icon-button" aria-label="連結" title="連結"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>連結</span></button>
                 </div>
               </details>
@@ -135,18 +146,6 @@
               role="status"
               aria-live="polite"
             ></p>
-            <details class="options">
-              <summary>
-                收進哪個記事本？
-                <span id="collection-label">DevFest Taipei 2026</span>
-              </summary>
-              <label for="collection">記事本名稱</label
-              ><input
-                id="collection"
-                value="DevFest Taipei 2026"
-                maxlength="100"
-              />
-            </details>
             <div id="proposal" hidden>
               <p class="proposal-label">AI 整理提案 · 修改後才保存</p>
               <label for="summary">重點（可以修改）</label
@@ -161,7 +160,7 @@
               <span id="count">0 字</span>
               <div>
                 <button id="organize" class="secondary">
-                  ✧ 留下後，AI 幫我整理</button
+                  AI 幫我整理</button
                 ><button id="save" class="primary">
                   留下這一刻 <span aria-hidden="true">↗</span>
                 </button>

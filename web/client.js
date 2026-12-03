@@ -1301,21 +1301,3 @@ $("discussion-save").onclick = async () => {
 $("discussion-close").onclick = () => {
   $("discussion-panel").hidden = true;
 };
-$("chat-capture").onclick = async () => {
-  if (!hasCapture()) {
-    notify("直接寫你想聊的話，或放入一張照片，就能開始。");
-    $("raw").focus();
-    return;
-  }
-  const initial =
-    draft.raw || "請先描述這份素材中可辨識的內容，不替我推測想法或目標。";
-  const saved = await saveCapture(false);
-  if (saved) {
-    location.hash = "library";
-    openDiscussion(saved);
-    $("discussion-question").value = initial;
-    draft.chat.query = initial;
-    persist();
-    $("discussion-send").click();
-  }
-};
