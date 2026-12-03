@@ -39,7 +39,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 `apps-script/` 是原始後端，`schemas/` 是契約來源；`npm run build` 產生 `dist/apps-script/` 的五個部署檔，勿直接修改 dist。應用程式與 Node 測試不需第三方套件，只有部署工具使用官方 @google/clasp。
 
-詳見 [資料格式](docs/data-format.md)、[設計提案及 90 分鐘流程](docs/design-proposal.md)、[開發代理指引](AGENTS.md)。
+詳見 [資料格式](docs/data-format.md)、[設計提案及 90 分鐘流程](docs/dev/design-proposal.md)、[開發代理指引](AGENTS.md)。
 
 ## FAQ 與隱私
 
@@ -62,7 +62,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 - [自由記事與反思提示](templates/note.md)
 - [活動後繼續使用](docs/after-devfest.md)
 
-這個 Repository 是公開的 GitHub Template：按「Use this template」建立自己的 repo，可見性一定選 Private。範本本身不含任何人的記事資料。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/backend-verification.md)。
+這個 Repository 是公開的 GitHub Template：按「Use this template」建立自己的 repo，可見性一定選 Private。範本本身不含任何人的記事資料。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/dev/backend-verification.md)。
 
 
 ## 多模態 Capture
@@ -71,4 +71,4 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 Gemini 模型可用 GEMINI_IMAGE_MODEL、GEMINI_AUDIO_MODEL、GEMINI_MULTIMODAL_MODEL 分別覆寫；未設則沿用 GEMINI_MODEL。只有保存了 URL、未取得網頁內容時，不會摘要文章。
 
-- [開發流程檢查、修正與尚待驗證範圍](docs/development-audit.md)
+- [開發流程檢查、修正與尚待驗證範圍](docs/dev/development-audit.md)

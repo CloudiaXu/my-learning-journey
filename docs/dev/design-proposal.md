@@ -1,8 +1,8 @@
 # My Learning Journey：Workshop Starter Kit 設計提案
 
-本頁保留初次文字版設計的歷史脈絡；多模態 Capture 的修正以 [multimodal-design.md](multimodal-design.md) 與 [操作指南](multimodal-guide.md) 為準。
+本頁保留初次文字版設計的歷史脈絡；多模態 Capture 的修正以 [multimodal-design.md](../multimodal-design.md) 與 [操作指南](../multimodal-guide.md) 為準。
 
-狀態：第一階段設計，等待 Cloudia 確認後進入實作。提案日期：2026-11-30（Asia/Taipei）。提案者：Codex；設計決策尚未由使用者核定。
+狀態：歷史設計紀錄，已依此實作；現行行為以程式與 README 為準。提案日期：2026-11-30（Asia/Taipei）。提案者：Codex。
 
 ## 產品定位與使用情境
 
