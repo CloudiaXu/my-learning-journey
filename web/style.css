@@ -1058,6 +1058,9 @@ button[aria-busy="true"] {
   border-radius: 12px;
   box-shadow: 0 8px 24px #302d4320;
 }
+.capture-about-panel .service-tools {
+  margin: 0;
+}
 .capture-about-panel .privacy {
   text-align: left;
 }
