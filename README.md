@@ -4,15 +4,16 @@
 
 正式版使用 HTML／CSS／Vanilla JS、Google Apps Script、Gemini API 與私人 GitHub Repository。照片、語音、文字與 URL 都可獨立記事；「留下這一刻」先保存原始素材，不需要 Gemini。AI 整理是可修改、確認後才保存的提案。回顧與未來規劃為選用功能。
 
-## Quick Start
+## Quick Start（Workshop 學員）
 
-1. 準備自己的私人 GitHub Repository（含本專案 prompts），建立只限此 repo 的 Contents read/write Token。
-2. 依 [clasp 部署指南](docs/deploy-clasp.md)登入 Google、建立新 Apps Script 專案。
-3. 在 Script Properties 填入 OWNER_EMAIL、GitHub 設定與 Token；Gemini Key／Model 可稍後再填。
-4. `npm run check`、`clasp push`，部署成以本人執行、僅本人可存取的 Web App。
-5. 不填文字，只放一張自有圖片，按「留下這一刻」。之後從 Library 體驗 Gemini 整理、修改與確認保存。
+1. 先看 [課前準備](docs/preflight.md)，按 GitHub 的「Use this template」建立自己的 Private repository，準備限定此 repo 的 Contents read/write Token。
+2. 到 [Google Apps Script](https://script.google.com/) 建立新專案，將 `dist/apps-script/Code.gs` 貼到 Code.gs，新增名為 Index 的 HTML 檔並貼入 `dist/apps-script/Index.html`。儲存。不必安裝 Node 或 clasp。
+3. 到「專案設定 → 指令碼屬性」設定 `REPO`（帳號/repo），不需分別填 GitHub owner、repo。另填 `OWNER_EMAIL`（自己的 Google email）、`GITHUB_TOKEN`（自己的 Token）；AI 整理需 `GEMINI_API_KEY`、`GEMINI_MODEL`。
+4. 按「部署 → 測試部署作業 → 網頁應用程式」，複製測試網址（/dev），用自己的 Google 帳號開啟並完成授權。只有專案編輯者可使用測試網址；不要分享編輯權限。修改 Index.html 並儲存後，重新整理測試頁即可，不需重新部署。
+5. 在記事頁檢查服務連線，拍一張照片或寫一句話，按「留下這一刻」，再到 Library 確認保存。
+6. 跟著 [完整學員指南](docs/student-guide.md) 改介面、用六題整理記事、寫入 AI 規則、開新對話驗證，最後在「未來規劃」留下 2027 的一條。
 
-**程式與本機模擬測試不等於雲端已部署。** 真實 Google 授權、Script Properties、Gemini 相容性與私人部署需依指南驗收。不要在前端、聊天、GitHub 或測試 fixture 填真實憑證。
+維護者才需要 [clasp 部署指南](docs/deploy-clasp.md)；正式私人部署（/exec）是課後選配，不是現場流程。不要在前端、聊天、GitHub 或測試 fixture 填真實憑證。
 
 ## 功能
 
@@ -56,7 +57,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。講師使用 [90 分鐘流程](docs/instructor-guide.md) 與 [助教排錯手冊](docs/troubleshooting.md)。
 
-必做：私人 repo、本人部署、只拍一張照片也能完成保存、之後再做 Gemini 圖文整理或明確標示的示範、基本 UI 客製化。語音／混合輸入、回顧與規劃為選做。回顧與規劃為選做，學員不需在 90 分鐘內完成個人成長系統。
+現場主線：私人 repo、測試部署、保存記事、改介面、六題整理、寫入並驗證 AI 規則、留下 2027 的一條。語音、混合輸入及完整年度計畫為課後選配。
 
 - [UI 客製化 Prompt](docs/customization-prompts.md)
 - [無 API 備援模式](docs/demo-mode.md)
