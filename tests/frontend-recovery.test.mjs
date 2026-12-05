@@ -25,3 +25,34 @@ test('pending report cannot be regenerated before unknown save outcome is resolv
  vm.runInContext(section('async function generate(task','$("review-generate").onclick ='),ctx);
  await ctx.generate('review');assert.match(notice,/保存結果/);assert.equal(ctx.draft.reports.review.pending.id,'pending');
 });
+
+function successfulEditorSave() {
+  const node=(tag,text)=>({tag,text,children:[],append(...children){this.children.push(...children);}});
+  const sourceRoot=()=>({children:[],replaceChildren(){this.children=[];},append(...children){this.children.push(...children);},querySelectorAll(){return this.children.flatMap(label=>label.children||[]).filter(x=>x.tag==='input'&&x.checked);}});
+  const controls=[{disabled:false}];
+  const nodes={'edit-save':{},'edit-fields':{querySelectorAll:()=>controls},'edit-summary':{value:'edited'},'edit-status':{},'note-editor':{},'service-status':{textContent:'整理提案已準備好，確認後才保存。',className:'status-error'},'review-sources':sourceRoot(),'plan-sources':sourceRoot()};
+  const old={record:{id:'note-1',kind:'notes',title:'一張照片記事',collection:'test',rawContent:'original'},sha:'old-sha'};
+  const saved={record:{...old.record,title:'修改後的記事標題'},sha:'saved-sha'};
+  const context={edit:old,editPending:null,draft:{edit:{ai:null,pending:null}},records:[old],reviews:[], $:id=>nodes[id],n:node,crypto:{randomUUID:()=> 'request'},readContent:()=>({title:saved.record.title,summary:'edited'}),persist:()=>true,rpc:async()=>saved,renderLibrary:()=>{},notify:()=>{},error:e=>{throw e;}};
+  vm.createContext(context);
+  vm.runInContext(section('function renderSources()','function reportText('),context);
+  context.renderSources();
+  for(const id of ['review-sources','plan-sources'])nodes[id].children[0].children[0].checked=true;
+  vm.runInContext(section('$("edit-save").onclick =','$("edit-cancel").onclick ='),context);
+  return {nodes,context};
+}
+test('saving an edited title refreshes both source labels and preserves checked IDs',async()=>{
+  const {nodes}=successfulEditorSave();
+  await nodes['edit-save'].onclick();
+  for(const id of ['review-sources','plan-sources']){
+    assert.equal(nodes[id].children[0].children[1].text,'修改後的記事標題');
+    assert.equal(nodes[id].querySelectorAll('input:checked')[0].value,'notes/note-1');
+  }
+});
+test('successful edit replaces stale proposal status with a success message',async()=>{
+  const {nodes}=successfulEditorSave();
+  await nodes['edit-save'].onclick();
+  assert.equal(nodes['service-status'].textContent,'修改已保存至 GitHub。');
+  assert.equal(nodes['service-status'].className,'');
+  assert.equal(nodes['note-editor'].hidden,true);
+});

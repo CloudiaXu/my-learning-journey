@@ -755,6 +755,9 @@ $("edit-save").onclick = async () => {
     persist();
     $("note-editor").hidden = true;
     renderLibrary();
+    renderSources();
+    $("service-status").className = "";
+    $("service-status").textContent = "修改已保存至 GitHub。";
     notify("修改已保存至 GitHub。");
   } catch (e) {
     if (["VALIDATION", "AI_OUTPUT", "HISTORY_LIMIT", "IMMUTABLE_RAW"].includes(e.code)) {

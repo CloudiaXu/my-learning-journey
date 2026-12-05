@@ -17,13 +17,13 @@
 請學員自己開啟 [建立 Token 頁面](https://github.com/settings/personal-access-tokens/new)。
 
 - Token name：可填 My Learning Journey。
-- Expiration：30 days。
+- Expiration：依個人需求，現場用 30 days 就好。
 - Resource owner：自己的 GitHub 帳號（或實際擁有私人 repo 的 owner）。
 - Repository access：Only select repositories，只選自己的記事本 repo。
-- Repository permissions → Contents：Read and write；Metadata 保留預設。
+- Repository permissions → Contents：Read and write；Metadata 會自動是 Read-only，不用另外設定。
 - 由學員自己按 Generate token，暫時保留在自己可安全存取的位置，稍後直接貼入 Apps Script。不要貼進 AI 對話或任何 repo 檔案。
 
-**做到這樣就對了：** 學員確認已建立有效期限 30 天、只限該 repo、Contents 可讀寫的 Token，不必提供 Token 本身。
+**做到這樣就對了：** 學員確認已依需求選擇有效期限（現場建議 30 days）、只限該 repo、Contents 可讀寫的 Token，不必提供 Token 本身。
 
 **常見錯誤：** 選不到 repo 時檢查 Resource owner 和私人 repo 是否已建立；找不到 Contents 時確認選的是 fine-grained token 的 Repository permissions；遺失 Token 時自行撤銷舊 Token 並重新建立。
 
@@ -33,17 +33,17 @@
 
 請學員自己登入 [Google Apps Script](https://script.google.com/)，按「新專案」，可將專案命名為 My Learning Journey。
 
-**做到這樣就對了：** 看見新專案編輯器，左側有 Code.gs。
+**做到這樣就對了：** 看見新專案編輯器，左側有「程式碼.gs」（中文介面預設檔名）。
 
 **常見錯誤：** 無法建立時確認登入自己的 Google 帳號；組織帳號若有限制，先確認管理員政策，改用允許的個人帳號或請助教協助。
 
 等待「好了」。
 
-## 步驟 3：貼入 Code.gs
+## 步驟 3：將 Code.gs 貼入「程式碼.gs」
 
-請學員從自己 repo 的 `dist/apps-script/Code.gs` 複製完整內容，取代 Apps Script 編輯器原本 Code.gs 的內容，按儲存。
+請學員從自己 repo 的 `dist/apps-script/Code.gs` 複製完整內容，取代 Apps Script 編輯器原本「程式碼.gs」的內容，按「將專案儲存至雲端硬碟」。不必為了和下載檔名相同而重新命名。
 
-**做到這樣就對了：** Code.gs 不再是預設空白函式，完整程式已儲存。
+**做到這樣就對了：** 「程式碼.gs」不再是預設空白函式，完整程式已儲存。
 
 **常見錯誤：** 找不到檔案時確認已開啟正確 repo；不要複製 apps-script/ 的單一原始模組，不要漏掉檔案末尾或把 Markdown 的程式碼圍欄貼進編輯器。
 
@@ -51,11 +51,11 @@
 
 ## 步驟 4：新增 Index 並貼入 Index.html
 
-請學員在 Apps Script 左側檔案旁按「+」→ HTML，名稱輸入 Index。將自己 repo 的 `dist/apps-script/Index.html` 完整貼入，取代預設內容並儲存。
+請學員在 Apps Script 左側「檔案」旁按「＋」（新增檔案）→ HTML，名稱輸入 Index。將自己 repo 的 `dist/apps-script/Index.html` 完整貼入，取代預設內容並儲存。
 
-**做到這樣就對了：** 左側有 Code.gs 與 Index.html，兩份都已儲存。
+**做到這樣就對了：** 左側有「程式碼.gs」與 Index.html，兩份都已儲存。
 
-**常見錯誤：** 檔名要是 Index（大小寫一致），不要輸入成 Index.html.html；不要貼到 Code.gs 或只複製一部分 HTML。
+**常見錯誤：** 檔名要是 Index（大小寫一致），不要輸入成 Index.html.html；不要貼到「程式碼.gs」或只複製一部分 HTML。
 
 等待「好了」。
 
@@ -83,29 +83,29 @@ AI 先在本機 repo 取得 origin 的 GitHub 儲存庫位置，直接告訴學�
 
 等待「好了」。
 
-## 步驟 6：部署 → 測試部署作業
+## 步驟 6：先建立第一次私人部署
 
-請學員自己點右上角「部署」→「測試部署作業」，選擇「網頁應用程式」（若要求選擇類型，先選網頁應用程式），複製測試網址並用同一 Google 帳號開啟。
+新專案不能直接使用「測試部署作業」。請學員本人點「部署」→「新增部署作業」，在「選取類型」旁點齒輪，選「網頁應用程式」。確認「執行身分」為本人、「誰可以存取」為「只有我自己」，再按「部署」。
 
-**做到這樣就對了：** 開啟的是測試網址（結尾 /dev），而不是正式部署 /exec；可能出現 Google 授權畫面。
+**做到這樣就對了：** 新增部署作業顯示「授予存取權」或首次授權提示；這時還不代表部署成功。先保留此畫面，下一步由本人處理授權。
 
-**常見錯誤：** 找不到測試網址時確認類型為網頁應用程式、程式已儲存；無法存取時確認使用的是專案編輯者本人的 Google 帳號。不要放寬成公開部署。之後修改 Index.html，儲存並刷新 /dev 即可。
+**常見錯誤：** 若直接點「測試部署作業」而看到「請在測試前將專案以網頁應用程式的形式部署一次」，回到「新增部署作業」完成這一步。不要改成任何人可存取。參考 [排錯手冊](docs/troubleshooting.md)。
 
 等待「好了」。
 
-## 步驟 7：第一次 Google 授權／「Google 尚未驗證」
+## 步驟 7：本人完成 Google 授權，再取得測試網址
 
-若已進入記事頁、不需要授權，請學員確認後說「好了」。若出現授權畫面：
+以下每個小步驟仍須一次只說一個，等本人回「好了」才往下：
 
-1. 請本人按「查看權限」或相應授權按鈕，選自己的 Google 帳號。
-2. 若畫面提示「Google 尚未驗證這個應用程式」，先確認這確實是自己剛建立、自己貼入程式碼的 Apps Script 專案，並理解畫面要求的權限。
-3. 只有在本人確認來源、權限且願意繼續時，才由本人點「進階」→「前往［自己的專案名稱］（不安全）」或相應文字，再閱讀權限並自行決定是否按「允許」。
+1. 本人按「授予存取權」，選自己的 Google 帳號。登入、密碼與二階段驗證均由本人處理。
+2. 如果出現「Google 尚未驗證」，先確認是自己建立並貼入程式碼的專案、權限與預期相符，再由本人決定是否點「進階」→「前往［自己的專案名稱］（不安全）」。不代按安全警告，不要求無條件繞過；陌生專案或管理員阻擋時停止。
+3. 授權頁可能是英文「Select what … can access」。**一定要由本人勾選「Connect to an external service.」**，因為記事本需要連線 GitHub 和 Gemini，再由本人按 Continue。若顯示其他語言，核對相同的外部連線權限。秘密值與含帳號／OAuth 參數的完整畫面不進 AI。
+4. 回到 Apps Script，確認顯示「已成功更新部署作業」，按「完成」。
+5. 再點「部署」→「測試部署作業」→「網頁應用程式」，複製網址，以同一 Google 帳號開啟。課堂使用結尾 **/dev** 的網址，不使用初始部署提供的 /exec。
 
-不要要求學員無條件略過安全警告。若是陌生專案、權限不符、組織政策阻擋，或學員不願授權，停止並請助教協助；可改用離線 prototype，不算完成雲端設定。不要代按或要求提供 OAuth callback URL。
+**做到這樣就對了：** 已看到成功部署訊息，接著能從 /dev 開啟自己的記事頁；不是只停在授權畫面。測試網址僅專案編輯者可使用，不分享編輯權限。之後改 Index.html，儲存並重整 /dev 即可。
 
-**做到這樣就對了：** 本人完成接受的授權後，能開啟自己的記事頁。
-
-**常見錯誤：** 按鈕文字可能因語言和帳號而不同；若沒有進階選項或遭管理員封鎖，不嘗試繞過。若出現 ACCESS，確認 OWNER_EMAIL 與登入者一致。
+**常見錯誤：** 沒有測試網址時回查初始部署是否真的成功；漏勾外部服務權限時由本人重新檢視授權。沒有「進階」或被組織政策阻擋時不要繞過。ACCESS 則確認 OWNER_EMAIL、登入者及部署者是同一人。參考 [排錯手冊](docs/troubleshooting.md)。
 
 等待「好了」。
 
@@ -124,3 +124,32 @@ AI 先在本機 repo 取得 origin 的 GitHub 儲存庫位置，直接告訴學�
 - AI_CONFIG：Gemini 尚未設定時先完成直接記事，之後再依 [學員指南](docs/student-guide.md) 自行設定。
 
 更多錯誤參考 [排錯手冊](docs/troubleshooting.md)。等待「好了」後，告訴學員基本設定完成，接下來可依學員指南留下第一筆記事。不把服務檢查等同於實際保存或 Gemini 驗收。
+
+
+## 選做：設定 Gemini（要用 AI 整理和未來規劃才需要）
+
+基本記事保存不需要 Gemini。以下每個小步驟各自停下來，等本人說「好了」；AI 絕不索取、接收、讀取或代貼 key。
+
+### 9a. 由本人建立 Key
+
+請本人開啟 [Google AI Studio](https://aistudio.google.com/api-keys)，按 **Create key**，依畫面選擇自己的專案並自行完成建立。不要求把金鑰貼到聊天、程式碼或 GitHub；含秘密值的畫面停止 AI 擷取，教材圖由本人先遮罩。
+
+**做到這樣就對了：** 本人持有可用的 Key，不需提供 AI。**常見錯誤：** 選不到專案或需登入、同意條款時由本人處理；不沿用他人憑證。等待「好了」。
+
+### 9b. 由本人填入 GEMINI_API_KEY
+
+回 Apps Script「專案設定」→「指令碼屬性」，新增 `GEMINI_API_KEY`，由本人直接貼入並儲存。AI 不讀取屬性畫面。
+
+**做到這樣就對了：** 本人確認屬性已儲存。**常見錯誤：** 名稱拼字錯誤或 Key 已刪除時，由本人檢查或重新建立，不交出秘密值。等待「好了」。
+
+### 9c. 設定 GEMINI_MODEL
+
+在同處新增 `GEMINI_MODEL`，填本人帳戶可用、支援圖片與 Structured outputs 的模型 ID。本次實測使用 `gemini-3.5-flash-lite`（[官方模型資料](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite)）；未來教學前重新核對模型可用性。模型 ID 不是 key。
+
+**做到這樣就對了：** 模型 ID 已儲存，不含完整 API 網址或 `models/` 前綴。**常見錯誤：** 不可用的模型 ID 先核對官方資料，不用 DEMO_MODE 假裝成功。等待「好了」。
+
+### 9d. 檢查連線與實際生成
+
+重新整理 /dev，按「?」→「檢查服務連線」，確認 **Gemini：available**。下一個動作再引導本人用自製圖片實際整理、修改及保存；接著才測未來規劃。available 是連線／模型檢查，不等於生成或保存已成功。
+
+**做到這樣就對了：** 可看到 available，再逐步完成真實生成與 GitHub 保存。**常見錯誤：** not-configured 表示 Key／Model 未設定；其他錯誤只收遮罩後的錯誤碼或文字，依 [排錯手冊](docs/troubleshooting.md) 處理。等待「好了」。

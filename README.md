@@ -6,14 +6,14 @@
 
 ## Quick Start（Workshop 學員）
 
-1. 先看 [課前準備](docs/preflight.md)，按 GitHub 的「Use this template」建立自己的 Private repository，準備限定此 repo 的 Contents read/write Token。
-2. 到 [Google Apps Script](https://script.google.com/) 建立新專案，將 `dist/apps-script/Code.gs` 貼到 Code.gs，新增名為 Index 的 HTML 檔並貼入 `dist/apps-script/Index.html`。儲存。不必安裝 Node 或 clasp。
+1. 先看 [課前準備](docs/preflight.md)，按 GitHub 的「Use this template」建立自己的 Private repository，準備限定此 repo 的 fine-grained Token：Contents Read and write，Metadata 自動 Read-only，不用另設；Expiration 依個人需求，現場用 30 days 就好。
+2. 到 [Google Apps Script](https://script.google.com/) 建立新專案，將 `dist/apps-script/Code.gs` 貼到中文預設的「程式碼.gs」，按檔案旁「＋」→ HTML，新增名為 Index 的 HTML 檔並貼入 `dist/apps-script/Index.html`。儲存。不必安裝 Node 或 clasp。
 3. 到「專案設定 → 指令碼屬性」設定 `REPO`（帳號/repo），不需分別填 GitHub owner、repo。另填 `OWNER_EMAIL`（自己的 Google email）、`GITHUB_TOKEN`（自己的 Token）；AI 整理需 `GEMINI_API_KEY`、`GEMINI_MODEL`。
-4. 按「部署 → 測試部署作業 → 網頁應用程式」，複製測試網址（/dev），用自己的 Google 帳號開啟並完成授權。只有專案編輯者可使用測試網址；不要分享編輯權限。修改 Index.html 並儲存後，重新整理測試頁即可，不需重新部署。
+4. 先按「部署 → 新增部署作業」，選「網頁應用程式」，執行身分為本人、誰可以存取為「只有我自己」，再部署。本人按「授予存取權」並選自己帳號；若出現「Google 尚未驗證」，確認是自己的專案及預期權限後，由本人決定是否走「進階 → 前往…（不安全）」。英文授權頁一定勾「Connect to an external service.」再按 Continue，因為記事本需連 GitHub 與 Gemini。看到「已成功更新部署作業」後，再到「部署 → 測試部署作業 → 網頁應用程式」取得 /dev 網址。僅專案編輯者可用，不分享編輯權限；之後改 Index.html 並儲存後只需刷新 /dev。
 5. 在記事頁檢查服務連線，拍一張照片或寫一句話，按「留下這一刻」，再到 Library 確認保存。
-6. 跟著 [完整學員指南](docs/student-guide.md) 改介面、用六題整理記事、寫入 AI 規則、開新對話驗證，最後在「未來規劃」留下 2027 的一條。
+6. 跟著 [完整學員指南](docs/student-guide.md) 用六題整理記事、寫入 AI 規則、開新對話驗證，最後在「未來規劃」留下 2027 的一條。
 
-維護者才需要 [clasp 部署指南](docs/deploy-clasp.md)；正式私人部署（/exec）是課後選配，不是現場流程。不要在前端、聊天、GitHub 或測試 fixture 填真實憑證。
+維護者才需要 [clasp 部署指南](docs/deploy-clasp.md)；第一次僅本人可存取的部署是現場必要前置步驟，課堂實作仍使用 /dev；是否持續使用 /exec 留到課後選擇。不要在前端、聊天、GitHub 或測試 fixture 填真實憑證。
 
 ## 功能
 
@@ -57,7 +57,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。卡住時看 [排錯手冊](docs/troubleshooting.md)。
 
-現場主線：私人 repo、測試部署、保存記事、改介面、六題整理、寫入並驗證 AI 規則、留下 2027 的一條。語音、混合輸入及完整年度計畫為課後選配。
+現場主線：私人 repo、首次私人部署與測試網址、保存記事、六題整理、寫入並驗證 AI 規則、留下 2027 的一條。改介面、語音、混合輸入及完整年度計畫為課後選做。
 
 - [UI 客製化 Prompt](docs/customization-prompts.md)
 - [無 API 備援模式](docs/demo-mode.md)
@@ -65,7 +65,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 - [自由記事與反思提示](templates/note.md)
 - [活動後繼續使用](docs/after-devfest.md)
 
-這個 Repository 是公開的 GitHub Template：按「Use this template」建立自己的 repo，可見性一定選 Private。範本本身不含任何人的記事資料。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/dev/backend-verification.md)。
+這個 Repository 供公開範本使用。維護者需本人到 GitHub Settings → General 勾選「Template repository」，完成後學員才能按「Use this template」建立自己的 repo，可見性一定選 Private；AI 不代勾這個設定。範本本身不含任何人的記事資料。90 分鐘可行性尚待新手彩排，真實 API 串接驗收狀態見 [驗證紀錄](docs/dev/backend-verification.md)。
 
 
 ## 多模態 Capture
