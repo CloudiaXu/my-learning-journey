@@ -4,7 +4,7 @@
 
 ## 1. 建立新專案
 
-維護者使用 Node 20 以上；學員也可手動複製 `dist/apps-script/` 的六個檔案。
+維護者使用 Node 20 以上；Workshop 學員請使用 [學員指南](student-guide.md)，手動複製 `dist/apps-script/` 的 Code.gs 與 Index.html，使用測試部署作業（/dev）。本頁僅供維護者正式部署。
 
 ```sh
 npm run check
