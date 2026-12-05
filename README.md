@@ -55,7 +55,7 @@ web 是正式 UI 的靜態預覽，沒有 Apps Script 時會顯示未連線並�
 
 今天的重點整理在 [workshop 重點](docs/workshop-key-points.md)；記事本的知識庫第一筆是精簡版。
 
-建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。講師使用 [90 分鐘流程](docs/instructor-guide.md) 與 [助教排錯手冊](docs/troubleshooting.md)。
+建議依序閱讀：[課前準備](docs/preflight.md) → [學員指南](docs/student-guide.md)。卡住時看 [排錯手冊](docs/troubleshooting.md)。
 
 現場主線：私人 repo、測試部署、保存記事、改介面、六題整理、寫入並驗證 AI 規則、留下 2027 的一條。語音、混合輸入及完整年度計畫為課後選配。
 
