@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "reply": { "type": "string", "maxLength": 6000 },
+    "suggestedQuestion": { "type": "string", "maxLength": 500 },
+    "relatedNoteIds": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 80 },
+      "maxItems": 20,
+      "minItems": 0
+    }
+  },
+  "required": ["reply", "suggestedQuestion", "relatedNoteIds"],
+  "additionalProperties": false
+}

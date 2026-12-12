@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>My Learning Journey · 留下值得的事</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#capture"
+          ><svg
+            width="38"
+            height="44"
+            viewBox="0 0 38 44"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 36c32-2 30-10 6-10S-1 17 24 17 39 8 12 9M12 9l5-6M12 9l7 4"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            /></svg
+          ><span
+            >My Learning<br />Journey<span class="brand-caption"
+              >給未來的自己</span
+            ></span
+          ></a
+        >
+        <nav aria-label="主要導航">
+          <a href="#capture" class="active"
+            ><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>記事 <small>Capture</small></a
+          ><a href="#library"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></svg></span>知識庫 <small>Library</small></a
+          ><a href="#review"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M12 8v4.5l3 2"/></svg></span>回顧 <small>Review</small></a
+          ><a href="#plan"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span>未來規劃 <small>Plan</small></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <p>記事、記判斷、改流程。</p>
+          <p class="muted">不急著得到答案，<br />先留下此刻的想法。</p>
+          <button id="theme" class="text-button">◐ 切換深淺色</button>
+        </div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <span>我的學習記事本</span
+          ><span id="connection" class="demo-badge">正在連接私人記事本…</span>
+        </header>
+        <section id="capture" class="view">
+          <details class="capture-about">
+            <summary aria-label="隱私、素材上限與草稿備份" title="隱私、素材上限與草稿備份"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.9" r=".4" fill="currentColor"/></svg></summary>
+            <div class="capture-about-panel">
+            <div class="draft-tools">
+              <button id="download-draft" class="text-button">下載草稿備份</button>
+            </div>
+            <div class="service-tools">
+              <button id="check" class="text-button">檢查服務連線</button>
+              <p id="service-status" role="status"></p>
+            </div>
+          <p class="media-notice">
+            每篇最多 4 份素材，每檔 5 MiB、合計 10
+            MiB。請遵守投影片著作權、活動拍攝規範及他人錄音／肖像隱私。
+          </p>
+          <p class="privacy">
+            原始素材保存於私人 GitHub，不自動壓縮或刪除。使用 AI
+            時才將所選內容傳給
+            Gemini。草稿保存在此裝置，請勿在共用裝置留下敏感內容。
+          </p>
+            </div>
+          </details>
+          <div class="intro">
+            <span class="date-label" id="today"></span>
+            <h1>今天有什麼<br />值得留下來的？</h1>
+            <p>
+              一張照片、一段語音，或還沒想清楚的事。<br
+                class="desktop-break"
+              />先留下這一刻，有空再整理。
+            </p>
+          </div>
+          <div class="paper">
+            <div class="paper-top">
+              <label for="raw">留給未來的自己</label
+              ><span id="draft-state" role="status">隨時可以開始</span>
+            </div>
+            <details class="options">
+              <summary>
+                收進哪個記事本？
+                <span id="collection-label">DevFest Taipei 2026</span>
+              </summary>
+              <label for="collection">記事本名稱</label
+              ><input
+                id="collection"
+                value="DevFest Taipei 2026"
+                maxlength="100"
+              />
+            </details>
+            <textarea
+              id="raw"
+              placeholder="想補充什麼就寫，也可以只放照片或錄音。"
+              maxlength="20000"
+            ></textarea>
+            <div class="capture-tools" role="group" aria-label="加入記事素材">
+              <button id="take-photo" type="button" class="secondary icon-button" aria-label="拍照" title="拍照"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+              <button id="pick-images" type="button" class="secondary icon-button" aria-label="圖片／截圖" title="圖片／截圖"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8.5"/></svg></button>
+              <button id="record-audio" type="button" class="secondary icon-button" aria-label="語音" title="語音"><svg class="icon icon-mic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="icon icon-stop" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button>
+              <details class="more-tools">
+                <summary class="secondary icon-button" aria-label="更多" title="更多"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></summary>
+                <div class="more-tools-menu">
+                  <button id="pick-audio" type="button" class="secondary icon-button" aria-label="音訊檔" title="音訊檔"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>音訊檔</span></button>
+                  <button id="add-link" type="button" class="secondary icon-button" aria-label="連結" title="連結"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>連結</span></button>
+                </div>
+              </details>
+              <input
+                id="camera-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                capture="environment"
+                hidden
+              />
+              <input
+                id="image-files"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                multiple
+                hidden
+              />
+              <input
+                id="audio-files"
+                type="file"
+                accept="audio/*"
+                multiple
+                hidden
+              />
+            </div>
+            <p id="recording-state" class="capture-state" role="status"></p>
+            <div id="media-preview" class="media-grid"></div>
+            <div id="link-panel" hidden>
+              <label for="capture-links">連結（每行一個，可不填文字）</label
+              ><textarea id="capture-links" placeholder="https://…"></textarea>
+              <p class="muted">只保存 URL，尚未擷取文章內容。</p>
+            </div>
+            <p
+              id="upload-state"
+              class="capture-state"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <div id="proposal" hidden>
+              <p class="proposal-label">AI 整理提案 · 修改後才保存</p>
+              <label for="summary">重點（可以修改）</label
+              ><textarea id="summary"></textarea>
+              <div id="content-fields"></div>
+              <p class="muted">
+                原文另外保留。個人判斷與 AI 建議分開；可刪除不認同的內容。
+              </p>
+              <button id="discard" class="text-button">捨棄這份整理</button>
+            </div>
+            <div class="paper-actions">
+              <span id="count">0 字</span>
+              <div>
+                <button id="organize" class="secondary">
+                  AI 幫我整理</button
+                ><button id="save" class="primary">
+                  留下這一刻 <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="draft-tools">
+            <button id="save-as-new" class="text-button" hidden>
+              解除待確認狀態，另存新筆記
+            </button>
+          </div>
+          <div class="lower-note">
+            <span class="little-line"></span>
+            <p>
+              記錄是為了讓未來的自己擁有更多選擇，<br />而不是增加現在的負擔。
+            </p>
+          </div>
+        </section>
+        <section id="library" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">留下的，會慢慢連成線。</span>
+            <h1>你的知識庫</h1>
+            <p>回來看看，當時的你怎麼想。</p>
+          </div>
+          <div class="filters">
+            <label
+              >搜尋<input
+                id="search"
+                type="search"
+                placeholder="搜尋原文、重點或記事本" /></label
+            ><details class="more-filters">
+              <summary>更多篩選：日期與 Tag</summary>
+              <div class="more-filters-body">
+                <label>從<input id="from" type="date" /></label
+                ><label>到<input id="to" type="date" /></label
+                ><label>Tag<input id="tag" placeholder="輸入 Tag 篩選" /></label>
+              </div>
+            </details>
+          </div>
+          <p id="library-status" role="status"></p>
+          <div id="notes"></div>
+          <button id="more" class="secondary" hidden>載入更多筆記</button
+          ><button id="refresh" class="secondary">重新載入</button>
+          <div id="discussion-panel" class="info-panel" hidden>
+            <h2>與 AI 聊這段經驗</h2>
+            <p class="muted">
+              先保留素材，再聊想法。AI 回覆不是已確認的個人判斷。
+            </p>
+            <div id="discussion-history"></div>
+            <label for="discussion-question">想聊什麼？</label
+            ><textarea id="discussion-question" maxlength="3000"></textarea
+            ><button id="discussion-send" class="primary">與 AI 討論</button>
+            <div id="discussion-proposal"></div>
+            <button id="discussion-save" class="secondary" hidden>
+              留下這段對話</button
+            ><button id="discussion-close" class="text-button">收起對話</button>
+            <p id="discussion-status" role="status"></p>
+          </div>
+          <div id="note-editor" class="info-panel" hidden>
+            <h2>編輯確認後的內容</h2>
+            <p class="muted">首次原文保留。保存時會檢查 GitHub 版本。</p>
+            <p class="muted">原始照片保留在這篇記事中，整理不會移除照片。</p>
+            <div id="edit-original-media"></div>
+            <div id="edit-fields"></div>
+            <button id="edit-save" class="primary">保存修改</button
+            ><button id="edit-cancel" class="secondary">關閉</button>
+            <p id="edit-status" role="status"></p>
+          </div>
+          <button id="export" class="secondary">匯出已載入筆記 JSON</button
+          ><button id="clear" class="text-button">清除本機草稿</button>
+        </section>
+        <section id="review" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">需要的時候，再回頭看看。</span>
+            <h1>讓經驗彼此對話</h1>
+            <p>
+              選一段時間，重新理解你留下的事。<br />不一定要有結論，也不一定要變成行動。
+            </p>
+          </div>
+          <div class="info-panel">
+            <h2>選擇想重新理解的經驗</h2>
+            <label for="review-intent">想關注什麼？（選填）</label
+            ><textarea
+              id="review-intent"
+              maxlength="3000"
+              placeholder="例如：今天哪些觀點改變了我的想法？"
+            ></textarea>
+            <div id="review-sources"></div>
+            <button id="review-generate" class="primary">
+              請 Gemini 協助回顧
+            </button>
+            <p class="muted">最多 20 篇、40,000 字元。只送出選取的筆記。</p>
+          </div>
+          <div id="review-result" class="info-panel" hidden></div>
+        </section>
+        <section id="plan" class="view" hidden>
+          <div class="intro">
+            <span class="date-label">好奇心，也可以只是好奇心。</span>
+            <h1>接下來，想往哪裡？</h1>
+            <p>
+              可以是 2027，也可以只是下個星期。<br />不用現在就知道完整的答案。
+            </p>
+          </div>
+          <div class="info-panel">
+            <h2>先留下一個方向</h2>
+            <label for="direction">最近有什麼想探索的？（可選來源）</label
+            ><textarea
+              id="direction"
+              maxlength="3000"
+              placeholder="我想多了解……"
+            ></textarea>
+            <div id="plan-sources"></div>
+            <button id="plan-generate" class="primary">
+              與 Gemini 探索方向
+            </button>
+            <p class="muted">可以沒有完整目標。資料不足時，先保留問題。</p>
+          </div>
+          <div id="plan-result" class="info-panel" hidden></div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="media.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>

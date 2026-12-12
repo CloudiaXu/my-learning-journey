@@ -1,0 +1,13 @@
+{
+  "name": "my-learning-journey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node maintenance/tools/build.mjs",
+    "test": "node --test maintenance/tests/*.test.mjs",
+    "check": "node --check maintenance/web/client.js && node --check maintenance/web/media.js && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
