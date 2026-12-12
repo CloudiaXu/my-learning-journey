@@ -1,10 +1,10 @@
 # UI 客製化 Prompt 範例
 
-一次改一個方向，先保留可用版本。主要編輯 maintenance/web/style.css；維護者執行 npm run check 產生 dist，再以 clasp push 更新同一部署。不要直接修改生成檔後期待下次 build 保留。
+一次改一個方向，先保留可用版本。只改 `dist/apps-script/Index.html` 裡「樣式開始」到「樣式結束」那一段，改完把整份 Index.html 貼回 Apps Script、儲存、重新整理 /dev 分頁。維護者從原始碼修改的方式見 `docs/maintenance/README.md`。
 
 ## 必做：換色彩與字體
 
-> 只修改 maintenance/web/style.css 的 CSS Variables，改為我喜歡的藍灰底、深藍文字與清楚的按鈕對比。字體使用系統可用字體，不引入遠端追蹤或套件。保留 DOM ID、RPC、事件、草稿、IndexedDB 原始 Blob、上傳狀態、pending payload 與所有安全呈現邏輯。確認 390px 手機不橫向溢出，鍵盤 focus 清楚。
+> 只修改 Index.html「樣式開始」到「樣式結束」之間的 CSS Variables，改為我喜歡的藍灰底、深藍文字與清楚的按鈕對比。字體使用系統可用字體，不引入遠端追蹤或套件。保留 DOM ID、RPC、事件、草稿、IndexedDB 原始 Blob、上傳狀態、pending payload 與所有安全呈現邏輯。確認 390px 手機不橫向溢出，鍵盤 focus 清楚。
 
 ## 選做：閱讀舒適度
 

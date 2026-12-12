@@ -11,3 +11,7 @@
 在 repo 根目錄執行 `npm run check`，會產生 dist/apps-script/Code.gs、Index.html 及選用的 appsscript.json。不得把原始碼模組逐份貼入 Apps Script。
 
 每個 Apps Script 專案使用自己的 .clasp.json。推送前確認 scriptId：記事本的 HTML 名稱是 Index；簡報的 index 屬另一專案，禁止互相覆蓋。更新原網址須沿用 deploymentId；真實憑證只放 Script Properties。
+
+## 從原始碼改樣式
+
+學員版只改 `dist/apps-script/Index.html` 的樣式區塊。維護者要讓修改在下次 build 保留，改 `maintenance/web/style.css`，在 repo 根目錄執行 `npm run check` 產生 dist，再更新同一個部署。

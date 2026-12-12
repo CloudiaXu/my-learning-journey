@@ -17,9 +17,9 @@
 
 ## 改外觀
 
-- 只改 `maintenance/web/style.css`；改完跑 `npm run build`，把 `dist/apps-script/Index.html` 整份貼回 Apps Script。
-- 沒有 Node 時，可以只改 `dist/apps-script/Index.html` 裡「樣式開始」到「樣式結束」那一段。
-- 不要動 HTML 的 id、`maintenance/web/client.js`、`maintenance/web/media.js`、`maintenance/apps-script/`；改壞了就貼回原本的 Index.html。
+- 只改 `dist/apps-script/Index.html` 裡「樣式開始」到「樣式結束」那一段，改完把整份 Index.html 貼回 Apps Script。
+- 不要動 HTML 的 id、`<script>` 區塊，以及 `maintenance/` 底下的檔案；改壞了就貼回原本的 Index.html。
+- 維護者要從原始碼改樣式，照 `docs/maintenance/README.md` 的做法。
 
 ## 整理筆記
 

@@ -88,7 +88,7 @@
 
 ## 課後選做：把介面改成自己喜歡的樣子
 
-請 AI 參考 [客製化 Prompt](customization-prompts.md)，只修改 Index.html 的「樣式開始」至「樣式結束」區段，例如色彩、字體與間距；不要改 DOM ID、事件、保存與草稿邏輯。將完整 Index.html 貼回 Apps Script，儲存後重新整理測試網址，不需重新部署。確認仍能保存及找回草稿。若有 Node，可改 maintenance/web/style.css 再 build。
+請 AI 參考 [客製化 Prompt](customization-prompts.md)，只修改 Index.html 的「樣式開始」至「樣式結束」區段，例如色彩、字體與間距；不要改 DOM ID、事件、保存與草稿邏輯。將完整 Index.html 貼回 Apps Script，儲存後重新整理測試網址，不需重新部署。確認仍能保存及找回草稿。維護者從原始碼修改的方式見 [維護者指南](maintenance/README.md#從原始碼改樣式)。
 
 
 ## 課後複習
